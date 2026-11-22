@@ -24,6 +24,20 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
 
+  <!-- Anti-FOUC Theme & Accent Initialization -->
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+        var c = localStorage.getItem('themeColor');
+        if (c) document.documentElement.setAttribute('data-theme-color', c);
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons CDN (pinned version to prevent breaking changes) -->
@@ -202,6 +216,45 @@
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(148, 163, 184, 0.7);
     }
+
+    /* Active ScrollSpy Navigation Pill */
+    .nav-spy-link {
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+    .nav-spy-link.nav-active {
+      color: var(--brand-600, #4f46e5);
+      background-color: var(--brand-50, #eef2ff);
+      font-weight: 700;
+    }
+    .dark .nav-spy-link.nav-active {
+      color: var(--brand-200, #c7d2fe);
+      background-color: rgba(99, 102, 241, 0.16);
+    }
+
+    /* Smooth filter reveal */
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .filter-fade-in {
+      animation: cardFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Respect user reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-[#0B0F19] dark:text-slate-100 transition-colors duration-300 font-sans antialiased selection:bg-brand-500 selection:text-white relative overflow-x-hidden min-h-screen">
@@ -241,14 +294,14 @@
       </a>
 
       <!-- Desktop Links -->
-      <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-        <a href="#tentang" data-i18n="nav.about" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Tentang</a>
-        <a href="#keahlian" data-i18n="nav.skills" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Keahlian</a>
-        <a href="#proyek" data-i18n="nav.projects" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Proyek</a>
-        <a href="#pengalaman" data-i18n="nav.experience" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Pengalaman</a>
-        <a href="#prestasi" data-i18n="nav.awards" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Prestasi</a>
-        <a href="#sertifikasi" data-i18n="nav.certs" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Sertifikasi</a>
-        <a href="#kontak" data-i18n="nav.contact" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Kontak</a>
+      <div class="hidden lg:flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300" id="desktopNavLinks">
+        <a href="#tentang" data-i18n="nav.about" class="nav-spy-link hover:text-brand-600 dark:hover:text-brand-400">Tentang</a>
+        <a href="#keahlian" data-i18n="nav.skills" class="nav-spy-link hover:text-brand-600 dark:hover:text-brand-400">Keahlian</a>
+        <a href="#proyek" data-i18n="nav.projects" class="nav-spy-link hover:text-brand-600 dark:hover:text-brand-400">Proyek</a>
+        <a href="#pengalaman" data-i18n="nav.experience" class="nav-spy-link hover:text-brand-600 dark:hover:text-brand-400">Pengalaman</a>
+        <a href="#prestasi" data-i18n="nav.awards" class="nav-spy-link hover:text-brand-600 dark:hover:text-brand-400">Prestasi</a>
+        <a href="#sertifikasi" data-i18n="nav.certs" class="nav-spy-link hover:text-brand-600 dark:hover:text-brand-400">Sertifikasi</a>
+        <a href="#kontak" data-i18n="nav.contact" class="nav-spy-link hover:text-brand-600 dark:hover:text-brand-400">Kontak</a>
       </div>
 
       <!-- Action Buttons -->
@@ -679,11 +732,45 @@
           </div>
 
           <!-- Category Filter Buttons -->
-          <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl glassmorphism border border-slate-200 dark:border-slate-800">
-            <button data-filter="all" data-i18n="filter.all" class="filter-btn active px-4 py-2 text-xs font-bold rounded-xl bg-brand-600 text-white transition-all">Semua</button>
-            <button data-filter="ai-web" class="filter-btn px-4 py-2 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all">AI &amp; Full-Stack</button>
-            <button data-filter="dss" class="filter-btn px-4 py-2 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all">Decision Support &amp; Business</button>
-            <button data-filter="data-edtech" class="filter-btn px-4 py-2 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all">Data &amp; EdTech</button>
+          <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl glassmorphism border border-slate-200 dark:border-slate-800" id="projectFilterContainer">
+            <button data-filter="all" class="filter-btn active px-3.5 py-2 text-xs font-bold rounded-xl bg-brand-600 text-white transition-all inline-flex items-center gap-1.5"><span data-i18n="filter.all">Semua</span><span class="filter-count px-1.5 py-0.5 rounded-md bg-white/20 text-[10px] font-mono">12</span></button>
+            <button data-filter="ai-web" class="filter-btn px-3.5 py-2 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all inline-flex items-center gap-1.5"><span>AI &amp; Full-Stack</span><span class="filter-count px-1.5 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-[10px] font-mono">11</span></button>
+            <button data-filter="dss" class="filter-btn px-3.5 py-2 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all inline-flex items-center gap-1.5"><span>DSS &amp; Business</span><span class="filter-count px-1.5 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-[10px] font-mono">2</span></button>
+            <button data-filter="data-edtech" class="filter-btn px-3.5 py-2 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all inline-flex items-center gap-1.5"><span>Data &amp; EdTech</span><span class="filter-count px-1.5 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-[10px] font-mono">5</span></button>
+          </div>
+        </div>
+
+        <!-- Live GitHub Snapshot & Project Search Bar -->
+        <div class="mb-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 p-4 rounded-2xl bg-white/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-sm shadow-sm">
+          <!-- GitHub Language & Repo Snapshot -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 flex-1 min-w-0">
+            <a href="https://github.com/irsyadazaki77-beep" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-100 hover:text-brand-600 dark:hover:text-brand-400 shrink-0 transition-colors">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span id="ghRepoCountBadge">33 Public Repos</span>
+            </a>
+            <div class="hidden sm:block h-4 w-px bg-slate-200 dark:bg-slate-800"></div>
+            <div class="flex-1 min-w-0">
+              <div id="ghLangBar" class="h-2 w-full rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-800 mb-1.5" aria-label="Distribusi Bahasa GitHub">
+                <div style="width: 45%" class="bg-blue-500" title="TypeScript"></div>
+                <div style="width: 24%" class="bg-amber-400" title="HTML/CSS"></div>
+                <div style="width: 15%" class="bg-yellow-500" title="JavaScript"></div>
+                <div style="width: 9%" class="bg-indigo-400" title="PHP"></div>
+                <div style="width: 7%" class="bg-purple-500" title="Kotlin"></div>
+              </div>
+              <div id="ghLangLegend" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-500"></span>TypeScript</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>HTML</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-yellow-500"></span>JavaScript</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-indigo-400"></span>PHP</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-500"></span>Kotlin</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instant Search Input -->
+          <div class="relative w-full lg:w-72 shrink-0">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="search" id="projectSearchInput" data-i18n-placeholder="projects.searchPlaceholder" placeholder="Cari proyek atau tech (Three.js, AI...)" class="w-full pl-10 pr-4 py-2 text-xs rounded-xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-all">
           </div>
         </div>
 
@@ -693,15 +780,11 @@
           <!-- Project NEW-1: GPU — San Nabilo Open-World (Jakarta) -->
           <article class="project-card spotlight-card tilt-card reveal-on-scroll group bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col" data-category="ai-web" data-project-id="gpu">
             <div onclick="openProjectModal('gpu')" role="button" tabindex="0" aria-label="Lihat Detail GPU: San Nabilo Open-World" class="aspect-video bg-gradient-to-tr from-orange-600 via-rose-700 to-slate-950 flex items-center justify-center text-white relative overflow-hidden cursor-pointer">
-              <div class="absolute inset-0 bg-grid-pattern opacity-25 pointer-events-none"></div>
-              <div class="relative z-[1] text-center px-4">
-                <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-2 shadow-lg group-hover:scale-110 transition-transform duration-300">
-                  <i data-lucide="car-front" class="w-6 h-6 text-amber-300"></i>
-                </div>
-                <div class="font-display font-black text-sm tracking-wide uppercase text-white/95">San Nabilo 3D</div>
-                <div class="text-[10px] font-mono text-amber-200/80">Jakarta Open-World Engine</div>
+              <div class="relative z-0 text-center opacity-70">
+                <i data-lucide="car-front" class="w-8 h-8 mx-auto mb-1"></i>
               </div>
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent z-[2] pointer-events-none"></div>
+              <img src="assets/projects/gpu.webp" alt="Tampilan Game Open-World 3D GPU: San Nabilo Jakarta" loading="lazy" width="1280" height="720" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105 z-[1]">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent z-[2] pointer-events-none"></div>
               <span class="absolute top-3 right-3 z-[3] px-2.5 py-0.5 rounded-full bg-emerald-600/90 border border-emerald-300/40 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm shadow-sm">NEW • Live Demo</span>
               <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-[10px] font-mono backdrop-blur-sm">
                 <i data-lucide="cpu" class="w-3 h-3 text-amber-400"></i>
@@ -746,15 +829,11 @@
           <!-- Project NEW-2: Cryptex3D — Zero-Knowledge 3D Cyber-Vault -->
           <article class="project-card spotlight-card tilt-card reveal-on-scroll group bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col" data-category="ai-web" data-project-id="cryptex3d">
             <div onclick="openProjectModal('cryptex3d')" role="button" tabindex="0" aria-label="Lihat Detail Cryptex3D" class="aspect-video bg-gradient-to-tr from-slate-950 via-cyan-950 to-emerald-900 flex items-center justify-center text-white relative overflow-hidden cursor-pointer">
-              <div class="absolute inset-0 bg-grid-pattern opacity-25 pointer-events-none"></div>
-              <div class="relative z-[1] text-center px-4">
-                <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 backdrop-blur-md flex items-center justify-center mx-auto mb-2 shadow-lg group-hover:scale-110 transition-transform duration-300">
-                  <i data-lucide="key-round" class="w-6 h-6 text-cyan-300"></i>
-                </div>
-                <div class="font-display font-black text-sm tracking-wide uppercase text-white/95">Cryptex3D Vault</div>
-                <div class="text-[10px] font-mono text-cyan-300/80">Zero-Knowledge Dead-Drop</div>
+              <div class="relative z-0 text-center opacity-70">
+                <i data-lucide="key-round" class="w-8 h-8 mx-auto mb-1"></i>
               </div>
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent z-[2] pointer-events-none"></div>
+              <img src="assets/projects/cryptex3d.webp" alt="Pratinjau Brankas Siber 3D Cryptex3D" loading="lazy" width="1280" height="720" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105 z-[1]">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent z-[2] pointer-events-none"></div>
               <span class="absolute top-3 right-3 z-[3] px-2.5 py-0.5 rounded-full bg-cyan-600/90 border border-cyan-300/40 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm shadow-sm">NEW • Kiroween 2026</span>
               <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-[10px] font-mono backdrop-blur-sm">
                 <i data-lucide="shield-alert" class="w-3 h-3 text-emerald-400"></i>
@@ -1193,15 +1272,11 @@
           <!-- Project 12 (NEW): My Wall — Retro 2008 Realtime Social Wall -->
           <article class="project-card spotlight-card tilt-card reveal-on-scroll group bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col" data-category="ai-web" data-project-id="mywall">
             <div onclick="openProjectModal('mywall')" role="button" tabindex="0" aria-label="Lihat Detail My Wall" class="aspect-video bg-gradient-to-tr from-blue-700 via-indigo-700 to-slate-900 flex items-center justify-center text-white relative overflow-hidden cursor-pointer">
-              <div class="absolute inset-0 bg-grid-pattern opacity-25 pointer-events-none"></div>
-              <div class="relative z-[1] text-center px-4">
-                <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-2 shadow-lg group-hover:scale-110 transition-transform duration-300">
-                  <i data-lucide="message-square-text" class="w-6 h-6 text-sky-300"></i>
-                </div>
-                <div class="font-display font-black text-sm tracking-wide uppercase text-white/95">My Wall 2008</div>
-                <div class="text-[10px] font-mono text-sky-200/80">Next.js 16 • Supabase Realtime</div>
+              <div class="relative z-0 text-center opacity-70">
+                <i data-lucide="message-square-text" class="w-8 h-8 mx-auto mb-1"></i>
               </div>
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent z-[2] pointer-events-none"></div>
+              <img src="assets/projects/mywall.webp" alt="Antarmuka My Wall Retro 2008 Realtime Social Feed" loading="lazy" width="1280" height="720" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 z-[1]">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent z-[2] pointer-events-none"></div>
               <span class="absolute top-3 right-3 z-[3] px-2.5 py-0.5 rounded-full bg-emerald-600/90 border border-emerald-300/40 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">Live Demo</span>
               <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-[10px] font-mono backdrop-blur-sm">
                 <i data-lucide="radio" class="w-3 h-3 text-sky-400"></i>
@@ -1243,6 +1318,13 @@
             </div>
           </article>
 
+        </div>
+
+        <!-- Empty State for Project Search -->
+        <div id="projectEmptyState" class="hidden text-center py-14 px-6 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/50 dark:bg-slate-900/40 mt-6">
+          <i data-lucide="search-x" class="w-8 h-8 text-slate-400 mx-auto mb-3"></i>
+          <p class="text-sm font-semibold text-slate-700 dark:text-slate-200" data-i18n="projects.emptyTitle">Tidak ada proyek yang cocok dengan pencarian Anda.</p>
+          <button id="resetProjectFilterBtn" class="mt-3 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors" data-i18n="filter.reset">Reset Pencarian</button>
         </div>
 
       </div>
@@ -1683,11 +1765,20 @@
 
           <!-- Category Filter Buttons for Certs -->
           <div class="flex flex-wrap gap-1.5 p-1.5 rounded-2xl glassmorphism border border-slate-200 dark:border-slate-800" id="certFilterContainer">
-            <button data-cert-filter="all" data-i18n="filter.all" class="cert-filter-btn active px-3.5 py-1.5 text-xs font-bold rounded-xl bg-brand-600 text-white transition-all">Semua</button>
-            <button data-cert-filter="ai-data" class="cert-filter-btn px-3.5 py-1.5 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all">AI & Data Science</button>
-            <button data-cert-filter="cloud-software" data-i18n="certs.filterCloud" class="cert-filter-btn px-3.5 py-1.5 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all">Cloud &amp; Network</button>
-            <button data-cert-filter="security" data-i18n="certs.filterSecurity" class="cert-filter-btn px-3.5 py-1.5 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all">Keamanan & Privasi</button>
-            <button data-cert-filter="leadership" class="cert-filter-btn px-3.5 py-1.5 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all">Leadership</button>
+            <button data-cert-filter="all" class="cert-filter-btn active px-3 py-1.5 text-xs font-bold rounded-xl bg-brand-600 text-white transition-all inline-flex items-center gap-1.5"><span data-i18n="filter.all">Semua</span><span class="cert-filter-count px-1.5 py-0.5 rounded-md bg-white/20 text-[10px] font-mono">19</span></button>
+            <button data-cert-filter="ai-data" class="cert-filter-btn px-3 py-1.5 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all inline-flex items-center gap-1.5"><span>AI &amp; Data</span><span class="cert-filter-count px-1.5 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-[10px] font-mono">7</span></button>
+            <button data-cert-filter="cloud-software" class="cert-filter-btn px-3 py-1.5 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all inline-flex items-center gap-1.5"><span data-i18n="certs.filterCloud">Cloud &amp; Network</span><span class="cert-filter-count px-1.5 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-[10px] font-mono">6</span></button>
+            <button data-cert-filter="security" class="cert-filter-btn px-3 py-1.5 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all inline-flex items-center gap-1.5"><span data-i18n="certs.filterSecurity">Keamanan &amp; Privasi</span><span class="cert-filter-count px-1.5 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-[10px] font-mono">4</span></button>
+            <button data-cert-filter="leadership" class="cert-filter-btn px-3 py-1.5 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all inline-flex items-center gap-1.5"><span>Leadership</span><span class="cert-filter-count px-1.5 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-[10px] font-mono">2</span></button>
+          </div>
+        </div>
+
+        <!-- Certificate Instant Search Bar -->
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p id="certCountSummary" class="text-xs font-mono text-slate-500 dark:text-slate-400" data-i18n="certs.showingHint">Menampilkan 6 kredensial teratas — klik "Tampilkan Semua" atau cari berdasarkan topik.</p>
+          <div class="relative w-full sm:w-72 shrink-0">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="search" id="certSearchInput" data-i18n-placeholder="certs.searchPlaceholder" placeholder="Cari sertifikat (Huawei, AWS, AI...)" class="w-full pl-10 pr-4 py-2 text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-all">
           </div>
         </div>
 
@@ -2152,6 +2243,21 @@
 
         </div>
 
+        <!-- Empty State for Cert Search -->
+        <div id="certEmptyState" class="hidden text-center py-12 px-6 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/50 dark:bg-slate-900/40 mt-6">
+          <i data-lucide="search-x" class="w-8 h-8 text-slate-400 mx-auto mb-3"></i>
+          <p class="text-sm font-semibold text-slate-700 dark:text-slate-200" data-i18n="certs.emptyTitle">Tidak ada sertifikat yang cocok dengan pencarian Anda.</p>
+          <button id="resetCertFilterBtn" class="mt-3 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors" data-i18n="filter.reset">Reset Pencarian</button>
+        </div>
+
+        <!-- Show All / Collapse Toggle for Certificates -->
+        <div id="certExpandContainer" class="mt-8 text-center">
+          <button id="certToggleBtn" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500/50 text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-brand-400 font-bold text-xs shadow-sm hover:shadow-md transition-all">
+            <span id="certToggleLabel" data-i18n="certs.showAll">Tampilkan Semua Sertifikat (19)</span>
+            <i data-lucide="chevron-down" id="certToggleIcon" class="w-4 h-4 transition-transform duration-300"></i>
+          </button>
+        </div>
+
       </div>
     </section>
 
@@ -2240,7 +2346,7 @@
   <!-- ================= MODALS & DEVELOPER TERMINAL ================= -->
 
     <!-- 1. Interactive Project Deep-Dive Modal -->
-    <div id="projectModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6 backdrop-blur-md bg-slate-950/70 transition-all duration-300 opacity-0">
+    <div id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6 backdrop-blur-md bg-slate-950/70 transition-all duration-300 opacity-0">
       <div class="glassmorphism w-full max-w-3xl max-h-[90vh] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col transform scale-95 transition-transform duration-300" id="projectModalContent">
         <!-- Modal Header -->
         <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
@@ -2253,7 +2359,7 @@
               <p id="modalProjectSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Kategori • Tahun</p>
             </div>
           </div>
-          <button onclick="closeProjectModal()" class="p-2 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-colors">
+          <button onclick="closeProjectModal()" aria-label="Tutup modal proyek" class="p-2 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-colors">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
@@ -2265,7 +2371,17 @@
 
         <!-- Modal Footer -->
         <div class="p-4 sm:p-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-50/50 dark:bg-slate-900/50">
-          <span class="text-xs text-slate-400 font-mono" data-i18n="modal.escHint" data-i18n-html="true">Tekan <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-[10px]">ESC</kbd> untuk menutup</span>
+          <div class="flex items-center gap-2">
+            <button id="modalPrevProjectBtn" onclick="navigateProjectModal(-1)" aria-label="Proyek sebelumnya" title="Proyek Sebelumnya (←)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-200/60 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-colors">
+              <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline" data-i18n="modal.prev">Sebelumnya</span>
+            </button>
+            <span id="modalProjectCounter" class="text-[11px] font-mono text-slate-400 px-1">1 / 12</span>
+            <button id="modalNextProjectBtn" onclick="navigateProjectModal(1)" aria-label="Proyek berikutnya" title="Proyek Berikutnya (→)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-200/60 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-colors">
+              <span class="hidden sm:inline" data-i18n="modal.next">Berikutnya</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
           <div class="flex items-center gap-3" id="modalProjectActions">
             <!-- Dynamic Actions -->
           </div>
@@ -2274,7 +2390,7 @@
     </div>
 
     <!-- 2. In-Page Certificate Quick Viewer Modal -->
-    <div id="certModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6 backdrop-blur-md bg-slate-950/70 transition-all duration-300 opacity-0">
+    <div id="certModal" role="dialog" aria-modal="true" aria-labelledby="modalCertTitle" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6 backdrop-blur-md bg-slate-950/70 transition-all duration-300 opacity-0">
       <div class="glassmorphism w-full max-w-4xl max-h-[92vh] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col transform scale-95 transition-transform duration-300" id="certModalContent">
         <!-- Header -->
         <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
@@ -2325,7 +2441,7 @@
     </div>
 
     <!-- 4. Developer Terminal CLI Modal -->
-    <div id="terminalModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 backdrop-blur-md bg-slate-950/70 transition-all duration-300 opacity-0">
+    <div id="terminalModal" role="dialog" aria-modal="true" aria-label="Developer Terminal CLI" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 backdrop-blur-md bg-slate-950/70 transition-all duration-300 opacity-0">
       <div class="w-full max-w-2xl h-[520px] rounded-3xl border border-slate-700/80 shadow-2xl overflow-hidden flex flex-col font-mono text-xs bg-[#0b0f19] transform scale-95 transition-transform duration-300">
         <!-- Terminal Header -->
         <div class="px-5 py-3.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between select-none">
@@ -2434,60 +2550,220 @@
       });
     });
 
-    // 5. Project Filtering Logic
+    // 5. Project Filtering, Instant Search & Dynamic Counts
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
+    const projectSearchInput = document.getElementById('projectSearchInput');
+    const projectEmptyState = document.getElementById('projectEmptyState');
+    const resetProjectFilterBtn = document.getElementById('resetProjectFilterBtn');
+    let activeProjectFilter = 'all';
+
+    function updateProjectFilterCounts() {
+      filterButtons.forEach(btn => {
+        const f = btn.getAttribute('data-filter');
+        const countEl = btn.querySelector('.filter-count');
+        if (!countEl) return;
+        let count = 0;
+        projectCards.forEach(card => {
+          const cats = (card.getAttribute('data-category') || '').split(/\s+/).filter(Boolean);
+          if (f === 'all' || cats.includes(f)) count++;
+        });
+        countEl.textContent = count;
+      });
+    }
+
+    function applyProjectFilters(animate = true) {
+      const q = (projectSearchInput?.value || '').trim().toLowerCase();
+      let visibleCount = 0;
+      projectCards.forEach(card => {
+        const categories = (card.getAttribute('data-category') || '').split(/\s+/).filter(Boolean);
+        const matchesCat = activeProjectFilter === 'all' || categories.includes(activeProjectFilter);
+        const matchesQuery = !q || card.textContent.toLowerCase().includes(q);
+        if (matchesCat && matchesQuery) {
+          card.style.display = 'flex';
+          card.classList.add('reveal-visible');
+          if (animate) {
+            card.classList.remove('filter-fade-in');
+            void card.offsetWidth;
+            card.classList.add('filter-fade-in');
+          }
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      if (projectEmptyState) {
+        projectEmptyState.classList.toggle('hidden', visibleCount > 0);
+      }
+    }
 
     filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         filterButtons.forEach(b => {
           b.classList.remove('active', 'bg-brand-600', 'text-white');
           b.classList.add('text-slate-600', 'dark:text-slate-300');
+          const badge = b.querySelector('.filter-count');
+          if (badge) {
+            badge.classList.remove('bg-white/20');
+            badge.classList.add('bg-slate-200/70', 'dark:bg-slate-800');
+          }
         });
 
         btn.classList.add('active', 'bg-brand-600', 'text-white');
         btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        const activeBadge = btn.querySelector('.filter-count');
+        if (activeBadge) {
+          activeBadge.classList.add('bg-white/20');
+          activeBadge.classList.remove('bg-slate-200/70', 'dark:bg-slate-800');
+        }
 
-        const filterValue = btn.getAttribute('data-filter');
-
-        projectCards.forEach(card => {
-          const categories = (card.getAttribute('data-category') || '').split(/\s+/).filter(Boolean);
-          if (filterValue === 'all' || categories.includes(filterValue)) {
-            card.style.display = 'flex';
-            card.classList.add('reveal-visible');
-          } else {
-            card.style.display = 'none';
-          }
-        });
+        activeProjectFilter = btn.getAttribute('data-filter') || 'all';
+        applyProjectFilters(true);
       });
     });
 
-    // 6. Certificate Filtering Logic
+    projectSearchInput?.addEventListener('input', () => applyProjectFilters(false));
+    resetProjectFilterBtn?.addEventListener('click', () => {
+      if (projectSearchInput) projectSearchInput.value = '';
+      const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+      allBtn?.click();
+    });
+    updateProjectFilterCounts();
+
+    // 6. Certificate Filtering, Instant Search, Counts & Show More/Collapse
     const certFilterButtons = document.querySelectorAll('.cert-filter-btn');
     const certCards = document.querySelectorAll('.cert-card');
+    const certSearchInput = document.getElementById('certSearchInput');
+    const certEmptyState = document.getElementById('certEmptyState');
+    const resetCertFilterBtn = document.getElementById('resetCertFilterBtn');
+    const certExpandContainer = document.getElementById('certExpandContainer');
+    const certToggleBtn = document.getElementById('certToggleBtn');
+    const certToggleLabel = document.getElementById('certToggleLabel');
+    const certToggleIcon = document.getElementById('certToggleIcon');
+    const certCountSummary = document.getElementById('certCountSummary');
+    const CERT_DEFAULT_LIMIT = 6;
+    let activeCertFilter = 'all';
+    let certsExpanded = false;
+
+    function updateCertFilterCounts() {
+      certFilterButtons.forEach(btn => {
+        const f = btn.getAttribute('data-cert-filter');
+        const countEl = btn.querySelector('.cert-filter-count');
+        if (!countEl) return;
+        let count = 0;
+        certCards.forEach(card => {
+          if (f === 'all' || card.getAttribute('data-category') === f) count++;
+        });
+        countEl.textContent = count;
+      });
+    }
+
+    function updateCertToggleUI(totalMatched) {
+      const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+      const q = (certSearchInput?.value || '').trim();
+      const shouldLimit = activeCertFilter === 'all' && !q && totalMatched > CERT_DEFAULT_LIMIT;
+
+      if (certExpandContainer) {
+        certExpandContainer.classList.toggle('hidden', !shouldLimit);
+      }
+      if (certToggleLabel) {
+        certToggleLabel.textContent = certsExpanded
+          ? (isEn ? 'Show Fewer Certificates' : 'Ringkas Daftar Sertifikat')
+          : (isEn ? `Show All Certificates (${totalMatched})` : `Tampilkan Semua Sertifikat (${totalMatched})`);
+      }
+      if (certToggleIcon) {
+        certToggleIcon.style.transform = certsExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+      if (certCountSummary) {
+        if (q || activeCertFilter !== 'all') {
+          certCountSummary.textContent = isEn
+            ? `Showing ${totalMatched} matching credentials`
+            : `Menampilkan ${totalMatched} kredensial yang cocok`;
+        } else if (certsExpanded) {
+          certCountSummary.textContent = isEn
+            ? `Showing all ${totalMatched} verified credentials`
+            : `Menampilkan seluruh ${totalMatched} kredensial terverifikasi`;
+        } else {
+          certCountSummary.textContent = isEn
+            ? `Showing top ${CERT_DEFAULT_LIMIT} of ${totalMatched} credentials — click "Show All" or search by topic.`
+            : `Menampilkan ${CERT_DEFAULT_LIMIT} dari ${totalMatched} kredensial teratas — klik "Tampilkan Semua" atau cari topik.`;
+        }
+      }
+    }
+
+    function applyCertFilters(animate = true) {
+      const q = (certSearchInput?.value || '').trim().toLowerCase();
+      const matched = [];
+      certCards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        const matchesCat = activeCertFilter === 'all' || category === activeCertFilter;
+        const matchesQuery = !q || card.textContent.toLowerCase().includes(q);
+        if (matchesCat && matchesQuery) {
+          matched.push(card);
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      const limitActive = activeCertFilter === 'all' && !q && !certsExpanded;
+      matched.forEach((card, idx) => {
+        if (limitActive && idx >= CERT_DEFAULT_LIMIT) {
+          card.style.display = 'none';
+        } else {
+          card.style.display = 'flex';
+          card.classList.add('reveal-visible');
+          if (animate) {
+            card.classList.remove('filter-fade-in');
+            void card.offsetWidth;
+            card.classList.add('filter-fade-in');
+          }
+        }
+      });
+
+      if (certEmptyState) {
+        certEmptyState.classList.toggle('hidden', matched.length > 0);
+      }
+      updateCertToggleUI(matched.length);
+    }
 
     certFilterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         certFilterButtons.forEach(b => {
           b.classList.remove('active', 'bg-brand-600', 'text-white');
           b.classList.add('text-slate-600', 'dark:text-slate-300');
+          const badge = b.querySelector('.cert-filter-count');
+          if (badge) {
+            badge.classList.remove('bg-white/20');
+            badge.classList.add('bg-slate-200/70', 'dark:bg-slate-800');
+          }
         });
 
         btn.classList.add('active', 'bg-brand-600', 'text-white');
         btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        const activeBadge = btn.querySelector('.cert-filter-count');
+        if (activeBadge) {
+          activeBadge.classList.add('bg-white/20');
+          activeBadge.classList.remove('bg-slate-200/70', 'dark:bg-slate-800');
+        }
 
-        const filterValue = btn.getAttribute('data-cert-filter');
-
-        certCards.forEach(card => {
-          const category = card.getAttribute('data-category');
-          if (filterValue === 'all' || category === filterValue) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
+        activeCertFilter = btn.getAttribute('data-cert-filter') || 'all';
+        applyCertFilters(true);
       });
     });
+
+    certSearchInput?.addEventListener('input', () => applyCertFilters(false));
+    certToggleBtn?.addEventListener('click', () => {
+      certsExpanded = !certsExpanded;
+      applyCertFilters(true);
+      playClickSound(620, 0.04);
+    });
+    resetCertFilterBtn?.addEventListener('click', () => {
+      if (certSearchInput) certSearchInput.value = '';
+      const allBtn = document.querySelector('.cert-filter-btn[data-cert-filter="all"]');
+      allBtn?.click();
+    });
+    updateCertFilterCounts();
+    applyCertFilters(false);
 
     // 7. Toast Notification Helper
     const toast = document.getElementById('toast');
@@ -2633,14 +2909,17 @@
       }
     });
 
-    // 12. Hero Interactive Particle Canvas
+    // 12. Hero Interactive Particle Canvas (Auto-Pauses Off-Screen & Respects Reduced Motion)
     const canvas = document.getElementById('heroParticles');
-    if (canvas && canvas.parentElement) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (canvas && canvas.parentElement && !prefersReducedMotion) {
       const ctx = canvas.getContext('2d');
       let particles = [];
       let width = canvas.width = canvas.parentElement.offsetWidth;
       let height = canvas.height = canvas.parentElement.offsetHeight;
       let mouse = { x: null, y: null, radius: 120 };
+      let heroInView = true;
+      let particleRafId = null;
 
       window.addEventListener('resize', () => {
         if (!canvas.parentElement) return;
@@ -2730,17 +3009,31 @@
       }
 
       function animateParticles() {
+        if (!heroInView) {
+          particleRafId = null;
+          return;
+        }
         ctx.clearRect(0, 0, width, height);
         particles.forEach(p => {
           p.update();
           p.draw();
         });
         connectParticles();
-        requestAnimationFrame(animateParticles);
+        particleRafId = requestAnimationFrame(animateParticles);
       }
 
       initParticles();
       animateParticles();
+
+      const heroCanvasObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          heroInView = entry.isIntersecting;
+          if (heroInView && !particleRafId) {
+            animateParticles();
+          }
+        });
+      }, { threshold: 0.05 });
+      heroCanvasObserver.observe(canvas.parentElement);
     }
 
     // 13. Spotlight Hover & 3D Tilt Effect
@@ -2815,6 +3108,7 @@
         title: "GPU: San Nabilo Open-World (Jakarta)",
         subtitle: "3D Open-World Action Engine, Rapier3D WASM Physics & WebSocket Co-Op • Nov 2026",
         icon: "car-front",
+        image: "assets/projects/gpu.webp",
         tags: ["React 19", "TypeScript", "Three.js WebGL", "Rapier3D WASM", "WebSocket Co-Op (ws)", "SQLite WAL Cloud Save", "Express.js", "Gemini API (@google/genai)", "Tailwind CSS v4"],
         overview: "Game aksi open-world 3D bertema Jakarta berskala GTA V (Grand Plan 4.0) yang dibangun di atas engine Three.js 60fps terpisah, streaming dunia berbasis chunk, fisika kendaraan & air Rapier3D WASM, ekonomi saham sistemik BAJSA, multiplayer Co-Op WebSocket, serta dialog & suara NPC berbasis Gemini AI.",
         highlights: [
@@ -2841,6 +3135,7 @@
         title: "Cryptex3D — Zero-Knowledge 3D Cyber-Vault",
         subtitle: "Zero-Backend Encrypted Dead-Drop, LSB Steganography & Spatial 3D Key • Kiroween 2026",
         icon: "key-round",
+        image: "assets/projects/cryptex3d.webp",
         tags: ["React 19", "TypeScript", "Three.js & React Three Fiber", "Web Workers (PBKDF2 + AES-256-GCM)", "LSB PNG Steganography", "WebRTC & BroadcastChannel", "@huggingface/transformers", "Zustand", "Vitest & fast-check"],
         overview: "Dead-drop terenkripsi tanpa server (zero-backend) yang disamarkan sebagai brankas siber 3D interaktif — dibangun untuk Kiroween 2026 Hackathon (kategori Frankenstein). Semua proses kriptografi, steganografi, audit AI, dan transfer P2P berjalan 100% di browser dengan Strict CSP.",
         highlights: [
@@ -2866,6 +3161,7 @@
         title: "My Wall — Retro 2008 Realtime Social Wall",
         subtitle: "Next.js 16, React 19 & Supabase PostgreSQL Realtime Feed • Nov 2026",
         icon: "message-square-text",
+        image: "assets/projects/mywall.webp",
         tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Supabase Realtime", "PostgreSQL RLS", "Vercel"],
         overview: "Aplikasi dinding sosial bergaya Facebook klasik tahun 2008 yang dibangun dengan stack modern Next.js 16, React 19, Tailwind CSS v4, dan Supabase PostgreSQL Realtime sehingga kiriman baru muncul instan di seluruh klien.",
         highlights: [
@@ -3120,7 +3416,21 @@
 
     const projectModal = document.getElementById('projectModal');
     const projectModalContent = document.getElementById('projectModalContent');
+    const projectOrder = Object.keys(projectsData);
     let activeProjectId = null;
+
+    function syncBodyScrollLock() {
+      const anyOpen = [projectModal, certModal, terminalModal].some(m => m && !m.classList.contains('hidden'));
+      document.body.classList.toggle('overflow-hidden', anyOpen);
+    }
+
+    function navigateProjectModal(delta) {
+      if (!activeProjectId) return;
+      const idx = projectOrder.indexOf(activeProjectId);
+      if (idx === -1) return;
+      const nextIdx = (idx + delta + projectOrder.length) % projectOrder.length;
+      openProjectModal(projectOrder[nextIdx]);
+    }
 
     function openProjectModal(id) {
       const data = projectsData[id];
@@ -3128,6 +3438,12 @@
       activeProjectId = id;
       const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
       const localized = (isEn && data.en) ? data.en : data;
+
+      const counterEl = document.getElementById('modalProjectCounter');
+      if (counterEl) {
+        const idx = projectOrder.indexOf(id);
+        counterEl.textContent = `${idx + 1} / ${projectOrder.length}`;
+      }
 
       document.getElementById('modalProjectTitle').textContent = localized.title;
       document.getElementById('modalProjectSubtitle').textContent = localized.subtitle;
@@ -3177,6 +3493,7 @@
 
       projectModal?.classList.remove('hidden');
       projectModal?.classList.add('flex');
+      syncBodyScrollLock();
       setTimeout(() => {
         projectModal?.classList.remove('opacity-0');
         projectModalContent?.classList.remove('scale-95');
@@ -3195,6 +3512,7 @@
       setTimeout(() => {
         projectModal.classList.add('hidden');
         projectModal.classList.remove('flex');
+        syncBodyScrollLock();
       }, 300);
     }
 
@@ -3231,6 +3549,7 @@
 
       certModal.classList.remove('hidden');
       certModal.classList.add('flex');
+      syncBodyScrollLock();
       setTimeout(() => {
         certModal.classList.remove('opacity-0');
         certModalContent?.classList.remove('scale-95');
@@ -3267,6 +3586,7 @@
         certModal.classList.remove('flex');
         if (modalCertFrame) modalCertFrame.src = '';
         if (modalCertImg) modalCertImg.src = '';
+        syncBodyScrollLock();
       }, 300);
     }
 
@@ -3297,6 +3617,7 @@
       if (terminalModal.classList.contains('hidden')) {
         terminalModal.classList.remove('hidden');
         terminalModal.classList.add('flex');
+        syncBodyScrollLock();
         setTimeout(() => {
           terminalModal.classList.remove('opacity-0');
           terminalModal.querySelector('div')?.classList.remove('scale-95');
@@ -3311,6 +3632,7 @@
         setTimeout(() => {
           terminalModal.classList.add('hidden');
           terminalModal.classList.remove('flex');
+          syncBodyScrollLock();
         }, 300);
       }
     }
@@ -3561,7 +3883,106 @@
           toggleTerminalModal();
         }
       }
+
+      if (projectModal && !projectModal.classList.contains('hidden')) {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          navigateProjectModal(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          navigateProjectModal(1);
+        }
+      }
     });
+
+    // Keyboard activation (Enter / Space) for div[role="button"] previews
+    document.querySelectorAll('div[role="button"]').forEach(el => {
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          el.click();
+        }
+      });
+    });
+
+    // 20. Active Section ScrollSpy for Floating Navbar
+    const spyLinks = document.querySelectorAll('.nav-spy-link');
+    const spySections = Array.from(spyLinks)
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    if (spySections.length > 0) {
+      const spyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            spyLinks.forEach(link => {
+              link.classList.toggle('nav-active', link.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+
+      spySections.forEach(sec => spyObserver.observe(sec));
+    }
+
+    // 21. Live GitHub Snapshot (1-hour localStorage cache + static fallback)
+    (function hydrateGitHubSnapshot() {
+      const CACHE_KEY = 'gh_snapshot_v1';
+      const CACHE_TTL = 60 * 60 * 1000;
+      const langColors = {
+        TypeScript: 'bg-blue-500',
+        JavaScript: 'bg-yellow-500',
+        HTML: 'bg-amber-400',
+        PHP: 'bg-indigo-400',
+        Kotlin: 'bg-purple-500',
+        Python: 'bg-emerald-500',
+        CSS: 'bg-sky-500'
+      };
+
+      function renderSnapshot(totalRepos, langCounts) {
+        const badge = document.getElementById('ghRepoCountBadge');
+        const bar = document.getElementById('ghLangBar');
+        const legend = document.getElementById('ghLangLegend');
+        if (badge && totalRepos) badge.textContent = `${totalRepos} Public Repos`;
+        const entries = Object.entries(langCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+        const totalLang = entries.reduce((sum, [, c]) => sum + c, 0);
+        if (!bar || !legend || totalLang === 0) return;
+        bar.innerHTML = entries.map(([lang, count]) => {
+          const pct = Math.max(Math.round((count / totalLang) * 100), 4);
+          const color = langColors[lang] || 'bg-slate-400';
+          return `<div style="width:${pct}%" class="${color}" title="${lang} (${pct}%)"></div>`;
+        }).join('');
+        legend.innerHTML = entries.map(([lang, count]) => {
+          const pct = Math.round((count / totalLang) * 100);
+          const color = langColors[lang] || 'bg-slate-400';
+          return `<span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full ${color}"></span>${lang} ${pct}%</span>`;
+        }).join('');
+      }
+
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+        if (cached && (Date.now() - cached.ts) < CACHE_TTL) {
+          renderSnapshot(cached.totalRepos, cached.langCounts);
+          return;
+        }
+      } catch (e) {}
+
+      fetch('https://api.github.com/users/irsyadazaki77-beep/repos?per_page=100')
+        .then(r => r.ok ? r.json() : null)
+        .then(repos => {
+          if (!Array.isArray(repos) || repos.length === 0) return;
+          const langCounts = {};
+          repos.forEach(r => {
+            if (r.language) langCounts[r.language] = (langCounts[r.language] || 0) + 1;
+          });
+          renderSnapshot(repos.length, langCounts);
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), totalRepos: repos.length, langCounts }));
+          } catch (e) {}
+        })
+        .catch(() => {});
+    })();
 
     // 19. Bilingual ID / EN Localization Controller
     const i18nEn = {
@@ -3612,7 +4033,10 @@
       'projects.eyebrow': 'Engineering & Innovation',
       'projects.title': 'Featured Projects',
       'projects.subtitle': '3D WebGL labs, offline-first WebRTC P2P LMS, production AI platforms, and national competition systems.',
+      'projects.searchPlaceholder': 'Search projects or tech (Three.js, AI...)',
+      'projects.emptyTitle': 'No projects match your current filter or search.',
       'filter.all': 'All',
+      'filter.reset': 'Reset Search',
 
       'proj.btnArch': 'Architecture',
       'proj.btnSuite': 'Suite Details',
@@ -3711,6 +4135,10 @@
       'certs.filterSecurity': 'Security & Privacy',
       'certs.openPdf': 'Open PDF',
       'certs.openCert': 'Open Certificate',
+      'certs.showingHint': 'Showing top 6 credentials — click "Show All" or search by topic.',
+      'certs.searchPlaceholder': 'Search certificates (Huawei, AWS, AI...)',
+      'certs.emptyTitle': 'No certificates match your current filter or search.',
+      'certs.showAll': 'Show All Certificates (19)',
 
       'contact.eyebrow': 'Get in Touch',
       'contact.title': "Let's Build High-Impact Solutions Together",
@@ -3723,6 +4151,8 @@
 
       'footer.line1': '© 2026 Zaki Irsyada Putra. Information Systems Undergraduate • Telkom University Surabaya.',
       'modal.escHint': 'Press <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-[10px]">ESC</kbd> to close',
+      'modal.prev': 'Previous',
+      'modal.next': 'Next',
       'modal.certVerify': 'Official Document Verification',
       'modal.certDownload': 'Download File',
       'modal.certFull': 'Open Full View',
@@ -3804,6 +4234,10 @@
 
       if (activeProjectId && projectModal && !projectModal.classList.contains('hidden')) {
         openProjectModal(activeProjectId);
+      }
+
+      if (typeof applyCertFilters === 'function') {
+        applyCertFilters(false);
       }
 
       if (window.lucide) { lucide.createIcons(); }
