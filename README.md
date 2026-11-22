@@ -34,6 +34,7 @@ Website portofolio profesional, modern, dan highly interactive yang merefleksika
 
 ## 🏆 Prestasi & Kompetisi Nasional Unggulan
 - 🥇 **JUARA 1 NASIONAL** — *Business Case Competition INSIGHT 2025* (HMSI Telkom University Surabaya, Sep 2025)
+- 🏅 **FINALIS 10 BESAR NASIONAL** — *Diponegoro Creative Business Competition (DECISION) 2026* (Fakultas Peternakan & Pertanian, Universitas Diponegoro, Nov 2026)
 - 🥈 **SEMI-FINALIS** — *YED UI 2025 Business Plan Competition* (BEM FMIPA Universitas Indonesia)
 - 🥈 **SEMI-FINALIS** — *Business Model Canvas DIGITOPIA FAIR 4.0 2026* (Telkom University Surabaya)
 - 🥈 **SEMI-FINALIS** — *IMAGEPRENEUR 2025* (Universitas Pendidikan Indonesia)
@@ -49,19 +50,23 @@ Website portofolio profesional, modern, dan highly interactive yang merefleksika
 ---
 
 ## ✨ Proyek Unggulan
-1. **[RuangLABmu](https://github.com/irsyadazaki77-beep/RuangLABmu)** — Laboratorium Sains Virtual 3D WebGL (28 Modul Fisika, Kimia, Biologi & Astronomi), Solver RK4 60Hz, Mentor AI Sokratik + Vision (`Dr. LabMu`), Room PIN WebSocket & LMS
-2. **[RuangTenang Kampus v4.0](https://github.com/irsyadazaki77-beep/RuangTenang)** — Ekosistem Kesehatan Mental AI CBT (Gemini & Ollama Offline), RuangKerja Artifact Studio, Voice Defense Simulator & Enkripsi AES-256-GCM
-3. **[RuangPintar Edge](https://github.com/irsyadazaki77-beep/RuangPIntar)** — LMS Terdesentralisasi Offline-First Wilayah 3T Berbasis WebRTC P2P Mesh (`RPE1` 0 KB Kuota ISP), Single-Gateway AI + SQLite WAL Semantic Cache, Sneakernet USB & 6 Simulasi Vokasi
-4. **[ImpactGrid v1.0.0-rc1](https://github.com/irsyadazaki77-beep/impactgrid-prototype)** — Telkomsel RAN Autonomous Energy Operations Suite & DSS (O-RAN Non-RT RIC rApp, Fail-Safe 112 Drill <3d, Digital Twin, Peta GIS 38 Provinsi, SAP S/4HANA & GRI 302/305)
-5. **[SiKaya](https://github.com/irsyadazaki77-beep/SiKaya)** ([Live Demo](https://si-kaya-eta.vercel.app)) — Platform Edukasi Investasi & Analitik Portofolio Multi-Aset Berstandar Produksi (Trading Arena, Gemini Voice AI Advisor, Zero-Trust Firestore Rules & Ekspor PDF/Excel)
-6. **[ZiGame 2.0](https://github.com/irsyadazaki77-beep/ZiGame2)** — Platform Web Arcade Full-Stack dengan 39 Mini-Game 2D/3D, Server-Authoritative Anti-Cheat Nonce, Ekonomi Koin Idempoten & Leaderboard Elo/MMR
-7. **[VoxelVerse 3D Survival](https://github.com/irsyadazaki77-beep/Voxel-Verse-V1)** ([Live Demo](https://voxel-verse-v1.vercel.app)) — Game Sandbox Survival Open-World Prosedural 3D (React 19, Three.js, WebSocket, Gemini AI & Tauri Desktop)
-8. **[OmniTRAF](https://github.com/irsyadazaki77-beep/omnitraf-ios-dashboard)** — Prototipe Command Center Mobilitas & Telemetri Lalu Lintas (Simulasi Sensor/Kamera, Docker Cluster & Gemini API)
-9. **[UOT — Universe Of Tech](https://github.com/irsyadazaki77-beep/UOT)** — Platform Belajar Teknologi, Pemrograman, Persiapan SNBT/TKA & Pelestarian Bahasa Daerah (OpenAPI & Gemini AI)
+1. **[GPU: San Nabilo Open-World (Jakarta)](https://github.com/irsyadazaki77-beep/GPU)** ([Live Demo](https://gpu-xi.vercel.app)) — Game Aksi Open-World 3D Bertema Jakarta Skala GTA V (Three.js 60fps, Chunked World Streaming, Rapier3D WASM Physics, 5-Star Police Escalation, Ekonomi Saham BAJSA, WebSocket Co-Op, SQLite WAL Cloud Save & Gemini AI NPC)
+2. **[Cryptex3D](https://github.com/irsyadazaki77-beep/cryptex3d)** — Zero-Backend Encrypted Dead-Drop & Interactive 3D Cyber-Vault untuk Kiroween 2026 Hackathon (AES-256-GCM, LSB PNG 1024×1024 Steganography, Spatial 3D Key, WebRTC P2P & Local AI Steganalysis)
+3. **[RuangLABmu](https://github.com/irsyadazaki77-beep/RuangLABmu)** — Laboratorium Sains Virtual 3D WebGL (28 Modul Fisika, Kimia, Biologi & Astronomi), Solver RK4 60Hz, Mentor AI Sokratik + Vision (`Dr. LabMu`), Room PIN WebSocket & LMS
+4. **[RuangTenang Kampus v4.0](https://github.com/irsyadazaki77-beep/RuangTenang)** — Ekosistem Kesehatan Mental AI CBT (Gemini & Ollama Offline), RuangKerja Artifact Studio, Voice Defense Simulator & Enkripsi AES-256-GCM
+5. **[RuangPintar Edge](https://github.com/irsyadazaki77-beep/RuangPIntar)** — LMS Terdesentralisasi Offline-First Wilayah 3T Berbasis WebRTC P2P Mesh (`RPE1` 0 KB Kuota ISP), Single-Gateway AI + SQLite WAL Semantic Cache, Sneakernet USB & 6 Simulasi Vokasi
+6. **[ImpactGrid v1.0.0-rc1](https://github.com/irsyadazaki77-beep/impactgrid-prototype)** — Telkomsel RAN Autonomous Energy Operations Suite & DSS (O-RAN Non-RT RIC rApp, Fail-Safe 112 Drill <3d, Digital Twin, Peta GIS 38 Provinsi, SAP S/4HANA & GRI 302/305)
+7. **[SiKaya](https://github.com/irsyadazaki77-beep/SiKaya)** ([Live Demo](https://si-kaya-eta.vercel.app)) — Platform Edukasi Investasi & Analitik Portofolio Multi-Aset Berstandar Produksi (Trading Arena, Gemini Voice AI Advisor, Zero-Trust Firestore Rules & Ekspor PDF/Excel)
+8. **[ZiGame 2.0](https://github.com/irsyadazaki77-beep/ZiGame2)** — Platform Web Arcade Full-Stack dengan 39 Mini-Game 2D/3D, Server-Authoritative Anti-Cheat Nonce, Ekonomi Koin Idempoten & Leaderboard Elo/MMR
+9. **[VoxelVerse 3D Survival](https://github.com/irsyadazaki77-beep/Voxel-Verse-V1)** ([Live Demo](https://voxel-verse-v1.vercel.app)) — Game Sandbox Survival Open-World Prosedural 3D (React 19, Three.js, WebSocket, Gemini AI & Tauri Desktop)
+10. **[OmniTRAF](https://github.com/irsyadazaki77-beep/omnitraf-ios-dashboard)** — Prototipe Command Center Mobilitas & Telemetri Lalu Lintas (Simulasi Sensor/Kamera, Docker Cluster & Gemini API)
+11. **[UOT — Universe Of Tech](https://github.com/irsyadazaki77-beep/UOT)** — Platform Belajar Teknologi, Pemrograman, Persiapan SNBT/TKA & Pelestarian Bahasa Daerah (OpenAPI & Gemini AI)
+12. **[My Wall](https://github.com/irsyadazaki77-beep/my-wall)** ([Live Demo](https://my-wall-ecru.vercel.app)) — Aplikasi Dinding Sosial Retro 2008 Real-Time (Next.js 16, React 19, Tailwind CSS v4 & Supabase PostgreSQL Realtime + RLS)
 
 ---
 
 ## 📜 Lisensi & Sertifikasi Profesional Terverifikasi
+- **Fundamental AI (DEX - Huawei) — Nasional** — Komdigi Digital Talent Academy & Huawei (19 Jam, Nov 2026)
 - **Associate Data Scientist + Python (Nasional)** — Komdigi (31 Jam)
 - **Data Scientist Supervisor (Nasional)** — Komdigi (20 Jam)
 - **Cloud Essentials (CA - DEX - AWS) — Nasional** — Komdigi Digital Talent Academy (8 Jam)
