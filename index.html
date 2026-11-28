@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="scroll-smooth overflow-x-clip">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -242,6 +242,18 @@
       animation: cardFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
+    .animation-delay-2000 {
+      animation-delay: 2s;
+    }
+    .animation-delay-4000 {
+      animation-delay: 4s;
+    }
+
+    .tilt-card.is-tilting {
+      transition: transform 0.12s ease-out, box-shadow 0.25s ease !important;
+      transition-delay: 0ms !important;
+    }
+
     /* Respect user reduced motion preference */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -257,7 +269,7 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-[#0B0F19] dark:text-slate-100 transition-colors duration-300 font-sans antialiased selection:bg-brand-500 selection:text-white relative overflow-x-hidden min-h-screen">
+<body class="bg-slate-50 text-slate-800 dark:bg-[#0B0F19] dark:text-slate-100 transition-colors duration-300 font-sans antialiased selection:bg-brand-500 selection:text-white relative overflow-x-clip min-h-screen">
 
   <!-- Scroll Reading Progress Bar -->
   <div id="scrollProgressBar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-brand-600 via-indigo-500 to-purple-500 z-[100] transition-all duration-75 shadow-sm shadow-brand-500/50" style="width: 0%"></div>
@@ -270,7 +282,7 @@
   <div class="fixed bottom-[-10%] left-[20%] w-[520px] h-[520px] rounded-full bg-blue-500/10 blur-[130px] pointer-events-none animate-blob animation-delay-4000 -z-10"></div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 right-6 z-[120] transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-3 px-5 py-3 rounded-2xl glassmorphism border border-slate-200 dark:border-slate-800 shadow-2xl text-sm font-medium text-slate-800 dark:text-white">
+  <div id="toast" class="fixed bottom-20 right-4 sm:right-6 z-[120] transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-3 px-5 py-3 rounded-2xl glassmorphism border border-slate-200 dark:border-slate-800 shadow-2xl text-sm font-medium text-slate-800 dark:text-white">
     <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center shrink-0">
       <i data-lucide="check" class="w-4 h-4"></i>
     </div>
@@ -279,17 +291,17 @@
 
   <!-- Floating Navigation -->
   <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-6xl">
-    <nav class="glassmorphism rounded-full px-3.5 sm:px-7 py-2.5 sm:py-3 border border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between shadow-lg shadow-black/5 dark:shadow-black/20">
+    <nav class="glassmorphism rounded-full px-3 sm:px-7 py-2 sm:py-3 border border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between gap-2 shadow-lg shadow-black/5 dark:shadow-black/20">
       <!-- Logo -->
-      <a href="#hero" class="font-display font-extrabold text-base sm:text-xl tracking-tight text-slate-900 dark:text-white flex items-center gap-2 sm:gap-2.5 group shrink-0">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-400 p-[1.5px] shadow-md shadow-brand-500/25 transition-transform group-hover:scale-105 shrink-0">
+      <a href="#hero" class="font-display font-extrabold text-sm sm:text-xl tracking-tight text-slate-900 dark:text-white flex items-center gap-2 sm:gap-2.5 group shrink-0">
+        <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-400 p-[1.5px] shadow-md shadow-brand-500/25 transition-transform group-hover:scale-105 shrink-0">
           <div class="w-full h-full bg-white dark:bg-slate-900 rounded-[10px] flex items-center justify-center">
-            <span class="font-black text-brand-600 dark:text-brand-400 text-xs sm:text-sm">ZIP</span>
+            <span class="font-black text-brand-600 dark:text-brand-400 text-[11px] sm:text-sm">ZIP</span>
           </div>
         </div>
         <div class="flex flex-col">
           <span class="leading-none font-bold whitespace-nowrap">Zaki Irsyada<span class="text-brand-600 dark:text-brand-400">.</span></span>
-          <span class="hidden min-[400px]:block text-[8px] sm:text-[9px] font-mono text-slate-500 dark:text-slate-400 leading-tight whitespace-nowrap">Software &amp; AI Engineer</span>
+          <span class="hidden min-[420px]:block text-[8px] sm:text-[9px] font-mono text-slate-500 dark:text-slate-400 leading-tight whitespace-nowrap">Software &amp; AI Engineer</span>
         </div>
       </a>
 
@@ -305,22 +317,22 @@
       </div>
 
       <!-- Action Buttons -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5">
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
         <!-- Bilingual Language Toggle (ID / EN) -->
-        <button id="langToggleBtn" aria-label="Switch Language ID / EN" title="Switch Language (ID / EN)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold tracking-wide border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors">
+        <button id="langToggleBtn" aria-label="Switch Language ID / EN" title="Switch Language (ID / EN)" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-full text-[11px] font-bold tracking-wide border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors">
           <i data-lucide="globe" class="w-3.5 h-3.5 text-brand-600 dark:text-brand-400"></i>
           <span id="langToggleLabel">ID</span>
         </button>
 
         <!-- Sound Effect Toggle Button -->
-        <button id="soundToggleBtn" aria-label="Toggle Efek Suara" title="Aktifkan/Matikan Efek Suara Interaktif" class="p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors">
+        <button id="soundToggleBtn" aria-label="Toggle Efek Suara" title="Aktifkan/Matikan Efek Suara Interaktif" class="p-1.5 sm:p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors">
           <i data-lucide="volume-2" class="w-4 h-4 hidden" id="soundOnIcon"></i>
           <i data-lucide="volume-x" class="w-4 h-4 block" id="soundOffIcon"></i>
         </button>
 
         <!-- Theme Accent Switcher -->
         <div class="relative">
-          <button id="accentBtn" aria-label="Ganti Warna Aksen" title="Ganti Aksen Tema" class="p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors">
+          <button id="accentBtn" aria-label="Ganti Warna Aksen" aria-expanded="false" title="Ganti Aksen Tema" class="p-1.5 sm:p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors">
             <i data-lucide="palette" class="w-4 h-4"></i>
           </button>
           <div id="accentMenu" class="hidden absolute right-0 mt-3 p-3 rounded-2xl glassmorphism border border-slate-200 dark:border-slate-800 shadow-xl w-44 z-50">
@@ -335,7 +347,7 @@
         </div>
 
         <!-- Dark/Light Mode Button -->
-        <button id="themeToggle" aria-label="Toggle Mode Gelap/Terang" title="Toggle Tema (T)" class="p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors">
+        <button id="themeToggle" aria-label="Toggle Mode Gelap/Terang" title="Toggle Tema (T)" class="p-1.5 sm:p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors">
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
           <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
         </button>
@@ -347,7 +359,7 @@
         </a>
 
         <!-- Mobile Menu Toggle -->
-        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800">
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden p-1.5 sm:p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2455,14 +2467,18 @@
       </div>
     </div>
 
-    <!-- 3. Floating Terminal Launcher Button -->
-    <div class="fixed bottom-6 left-6 z-40">
-      <button id="terminalLauncherBtn" onclick="toggleTerminalModal()" class="group flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-slate-900/90 dark:bg-white/95 text-white dark:text-slate-900 font-mono text-xs font-bold shadow-2xl border border-white/20 dark:border-slate-800/20 backdrop-blur-md hover:scale-105 transition-all">
+    <!-- 3. Floating Terminal Launcher & Back to Top Buttons -->
+    <div class="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40">
+      <button id="terminalLauncherBtn" onclick="toggleTerminalModal()" class="group flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full bg-slate-900/90 dark:bg-white/95 text-white dark:text-slate-900 font-mono text-[11px] sm:text-xs font-bold shadow-2xl border border-white/20 dark:border-slate-800/20 backdrop-blur-md hover:scale-105 transition-all">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span>&gt;_ Terminal Zaki</span>
         <span class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-white/10 dark:bg-slate-900/10 text-[9px] text-slate-400 dark:text-slate-500 font-normal">CLI</span>
       </button>
     </div>
+
+    <button id="backToTopBtn" aria-label="Kembali ke atas" title="Kembali ke atas" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 p-2.5 sm:p-3 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-xl backdrop-blur-md opacity-0 pointer-events-none hover:scale-110 hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-300">
+      <i data-lucide="arrow-up" class="w-4 h-4"></i>
+    </button>
 
     <!-- 4. Developer Terminal CLI Modal -->
     <div id="terminalModal" role="dialog" aria-modal="true" aria-label="Developer Terminal CLI" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 backdrop-blur-md bg-slate-950/70 transition-all duration-300 opacity-0">
@@ -2498,6 +2514,50 @@
 
   <!-- Complete Interactive Scripts (Positioned right before closing body) -->
   <script>
+    // 0. Core Shared State, Toast & Audio Helpers (Declared First to Prevent TDZ Errors)
+    let currentLang = localStorage.getItem('lang') === 'en' ? 'en' : 'id';
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    let toastTimeout = null;
+
+    function showToast(message) {
+      if (!toast || !toastMessage) return;
+      toastMessage.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 3000);
+    }
+
+    let audioCtx = null;
+    let isSoundEnabled = false;
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playClickSound(freq = 600, duration = 0.04) {
+      if (!isSoundEnabled) return;
+      try {
+        initAudio();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
     // 1. Initialize Lucide Icons
     if (window.lucide) { lucide.createIcons(); }
 
@@ -2513,7 +2573,7 @@
 
     function toggleTheme() {
       htmlElement.classList.toggle('dark');
-      const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+      const isEn = currentLang === 'en';
       if (htmlElement.classList.contains('dark')) {
         localStorage.setItem('theme', 'dark');
         showToast(isEn ? 'Dark Mode enabled' : 'Mode Gelap diaktifkan');
@@ -2526,9 +2586,10 @@
 
     themeToggleBtn?.addEventListener('click', toggleTheme);
 
-    // Keyboard shortcut 'T' to toggle theme
+    // Keyboard shortcut 'T' to toggle theme (only without modifier keys and outside form inputs)
     window.addEventListener('keydown', (e) => {
-      if ((e.key === 't' || e.key === 'T') && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+      const tag = document.activeElement?.tagName;
+      if ((e.key === 't' || e.key === 'T') && !e.ctrlKey && !e.metaKey && !e.altKey && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) && !document.activeElement?.isContentEditable) {
         toggleTheme();
       }
     });
@@ -2539,11 +2600,20 @@
     
     accentBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
+      const willOpen = accentMenu?.classList.contains('hidden');
       accentMenu?.classList.toggle('hidden');
+      accentBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
     });
 
-    document.addEventListener('click', () => {
-      accentMenu?.classList.add('hidden');
+    document.addEventListener('click', (e) => {
+      if (accentMenu && !accentMenu.classList.contains('hidden') && !accentMenu.contains(e.target)) {
+        accentMenu.classList.add('hidden');
+        accentBtn?.setAttribute('aria-expanded', 'false');
+      }
+      if (mobileMenu && !mobileMenu.classList.contains('hidden') && !mobileMenu.contains(e.target) && !mobileMenuBtn?.contains(e.target)) {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+      }
     });
 
     document.querySelectorAll('[data-color]').forEach(btn => {
@@ -2551,7 +2621,8 @@
         const color = btn.getAttribute('data-color');
         document.documentElement.setAttribute('data-theme-color', color);
         localStorage.setItem('themeColor', color);
-        showToast(`Aksen warna ${color} diterapkan`);
+        const isEn = currentLang === 'en';
+        showToast(isEn ? `Accent color ${color} applied` : `Aksen warna ${color} diterapkan`);
       });
     });
 
@@ -2564,13 +2635,17 @@
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     
-    mobileMenuBtn?.addEventListener('click', () => {
+    mobileMenuBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = mobileMenu?.classList.contains('hidden');
       mobileMenu?.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
     });
 
     document.querySelectorAll('.mobile-nav-link').forEach(link => {
       link.addEventListener('click', () => {
         mobileMenu?.classList.add('hidden');
+        mobileMenuBtn?.setAttribute('aria-expanded', 'false');
       });
     });
 
@@ -2610,6 +2685,7 @@
             card.classList.remove('filter-fade-in');
             void card.offsetWidth;
             card.classList.add('filter-fade-in');
+            card.addEventListener('animationend', () => card.classList.remove('filter-fade-in'), { once: true });
           }
           visibleCount++;
         } else {
@@ -2740,6 +2816,7 @@
             card.classList.remove('filter-fade-in');
             void card.offsetWidth;
             card.classList.add('filter-fade-in');
+            card.addEventListener('animationend', () => card.classList.remove('filter-fade-in'), { once: true });
           }
         }
       });
@@ -2789,32 +2866,36 @@
     updateCertFilterCounts();
     applyCertFilters(false);
 
-    // 7. Toast Notification Helper
-    const toast = document.getElementById('toast');
-    const toastMessage = document.getElementById('toastMessage');
-    let toastTimeout;
-
-    function showToast(message) {
-      if (!toast || !toastMessage) return;
-      toastMessage.textContent = message;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      toast.classList.add('translate-y-0', 'opacity-100');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('translate-y-0', 'opacity-100');
-        toast.classList.add('translate-y-20', 'opacity-0');
-      }, 3000);
-    }
-
-    // 8. Copy Email Action
+    // 7. Copy Email Action
     const myEmail = 'irsyadazaki77@gmail.com';
     function copyEmail() {
-      const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
-      navigator.clipboard.writeText(myEmail).then(() => {
-        showToast(isEn ? '✓ Email copied: irsyadazaki77@gmail.com' : '✓ Email berhasil disalin: irsyadazaki77@gmail.com');
-      }).catch(() => {
-        showToast(isEn ? 'Failed to copy email automatically.' : 'Gagal menyalin email otomatis.');
-      });
+      const isEn = currentLang === 'en';
+      const onSuccess = () => showToast(isEn ? '✓ Email copied: irsyadazaki77@gmail.com' : '✓ Email berhasil disalin: irsyadazaki77@gmail.com');
+      const onError = () => showToast(isEn ? 'Email: irsyadazaki77@gmail.com' : 'Email: irsyadazaki77@gmail.com');
+
+      const fallbackCopy = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = myEmail;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) onSuccess();
+          else onError();
+        } catch (e) {
+          onError();
+        }
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(myEmail).then(onSuccess).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
     }
 
     document.getElementById('copyEmailContactBtn')?.addEventListener('click', copyEmail);
@@ -2836,10 +2917,11 @@
         "Ex-Marketing Manager"
       ]
     };
-    let roles = rolesByLang.id;
+    let roles = rolesByLang[currentLang];
     let roleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
+    let typeTimer = null;
     const typewriterElement = document.getElementById('typewriter');
 
     function typeEffect() {
@@ -2864,56 +2946,32 @@
         typingSpeed = 350;
       }
 
-      setTimeout(typeEffect, typingSpeed);
+      clearTimeout(typeTimer);
+      typeTimer = setTimeout(typeEffect, typingSpeed);
     }
 
     if (typewriterElement) {
-      setTimeout(typeEffect, 800);
+      typeTimer = setTimeout(typeEffect, 800);
     }
 
     // 10. Interactive Audio Synthesizer (Web Audio API)
-    let audioCtx = null;
-    let isSoundEnabled = false;
     const soundToggleBtn = document.getElementById('soundToggleBtn');
     const soundOnIcon = document.getElementById('soundOnIcon');
     const soundOffIcon = document.getElementById('soundOffIcon');
 
-    function initAudio() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-    }
-
-    function playClickSound(freq = 600, duration = 0.04) {
-      if (!isSoundEnabled) return;
-      try {
-        initAudio();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (e) {}
-    }
-
     soundToggleBtn?.addEventListener('click', () => {
       isSoundEnabled = !isSoundEnabled;
+      const isEn = currentLang === 'en';
       if (isSoundEnabled) {
         initAudio();
         soundOnIcon?.classList.remove('hidden');
         soundOffIcon?.classList.add('hidden');
         playClickSound(800, 0.06);
-        showToast('🔊 Efek suara interaktif diaktifkan');
+        showToast(isEn ? '🔊 Interactive sound effects enabled' : '🔊 Efek suara interaktif diaktifkan');
       } else {
         soundOnIcon?.classList.add('hidden');
         soundOffIcon?.classList.remove('hidden');
-        showToast('🔇 Efek suara dinonaktifkan');
+        showToast(isEn ? '🔇 Sound effects disabled' : '🔇 Efek suara dinonaktifkan');
       }
     });
 
@@ -3062,6 +3120,12 @@
 
     // 13. Spotlight Hover & 3D Tilt Effect
     document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('pointerenter', () => {
+        if (card.classList.contains('tilt-card') && window.innerWidth > 768) {
+          card.classList.add('is-tilting');
+        }
+      });
+
       card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
@@ -3080,7 +3144,8 @@
 
       card.addEventListener('pointerleave', () => {
         if (card.classList.contains('tilt-card')) {
-          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+          card.classList.remove('is-tilting');
+          card.style.transform = '';
         }
       });
     });
@@ -3090,12 +3155,18 @@
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('reveal-visible');
+          revealObserver.unobserve(entry.target);
         }
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
     document.querySelectorAll('.reveal-on-scroll').forEach((el, index) => {
       el.style.transitionDelay = `${(index % 3) * 120}ms`;
+      el.addEventListener('transitionend', (e) => {
+        if (e.propertyName === 'opacity' && el.classList.contains('reveal-visible')) {
+          el.style.transitionDelay = '0ms';
+        }
+      }, { once: true });
       revealObserver.observe(el);
     });
 
@@ -3446,6 +3517,7 @@
     const projectModalContent = document.getElementById('projectModalContent');
     const projectOrder = Object.keys(projectsData);
     let activeProjectId = null;
+    let projectModalCloseTimer = null;
 
     function syncBodyScrollLock() {
       const anyOpen = [projectModal, certModal, terminalModal].some(m => m && !m.classList.contains('hidden'));
@@ -3463,8 +3535,9 @@
     function openProjectModal(id) {
       const data = projectsData[id];
       if (!data) return;
+      clearTimeout(projectModalCloseTimer);
       activeProjectId = id;
-      const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+      const isEn = currentLang === 'en';
       const localized = (isEn && data.en) ? data.en : data;
 
       const counterEl = document.getElementById('modalProjectCounter');
@@ -3484,7 +3557,7 @@
       const highlightsHtml = localized.highlights.map(h => `<li class="flex items-start gap-2.5"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i><span>${h}</span></li>`).join('');
       const previewHtml = data.image ? `
         <div class="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 aspect-video shadow-inner">
-          <img src="${data.image}" alt="${localized.title}" class="w-full h-full object-cover object-top">
+          <img src="${data.image}" alt="${localized.title}" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover object-top">
         </div>
       ` : '';
 
@@ -3532,12 +3605,13 @@
     }
 
     function closeProjectModal() {
-      if (!projectModal) return;
+      if (!projectModal || projectModal.classList.contains('hidden')) return;
       activeProjectId = null;
       projectModal.classList.add('opacity-0');
       projectModalContent?.classList.remove('scale-100');
       projectModalContent?.classList.add('scale-95');
-      setTimeout(() => {
+      clearTimeout(projectModalCloseTimer);
+      projectModalCloseTimer = setTimeout(() => {
         projectModal.classList.add('hidden');
         projectModal.classList.remove('flex');
         syncBodyScrollLock();
@@ -3553,9 +3627,11 @@
     const certModalContent = document.getElementById('certModalContent');
     const modalCertFrame = document.getElementById('modalCertFrame');
     const modalCertImg = document.getElementById('modalCertImg');
+    let certModalCloseTimer = null;
 
     function openCertModal(title, issuer, filePath) {
       if (!certModal) return;
+      clearTimeout(certModalCloseTimer);
       document.getElementById('modalCertTitle').textContent = title;
       document.getElementById('modalCertIssuer').textContent = issuer;
       const dlBtn = document.getElementById('modalCertDownloadBtn');
@@ -3569,10 +3645,12 @@
         modalCertFrame.src = filePath;
         modalCertFrame.classList.remove('hidden');
         modalCertImg.classList.add('hidden');
+        modalCertImg.removeAttribute('src');
       } else {
         modalCertImg.src = filePath;
         modalCertImg.classList.remove('hidden');
         modalCertFrame.classList.add('hidden');
+        modalCertFrame.removeAttribute('src');
       }
 
       certModal.classList.remove('hidden');
@@ -3588,7 +3666,7 @@
     }
 
     function openCvPreview() {
-      const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+      const isEn = currentLang === 'en';
       if (isEn) {
         openCertModal(
           'Curriculum Vitae (ATS English)',
@@ -3605,15 +3683,16 @@
     }
 
     function closeCertModal() {
-      if (!certModal) return;
+      if (!certModal || certModal.classList.contains('hidden')) return;
       certModal.classList.add('opacity-0');
       certModalContent?.classList.remove('scale-100');
       certModalContent?.classList.add('scale-95');
-      setTimeout(() => {
+      clearTimeout(certModalCloseTimer);
+      certModalCloseTimer = setTimeout(() => {
         certModal.classList.add('hidden');
         certModal.classList.remove('flex');
-        if (modalCertFrame) modalCertFrame.src = '';
-        if (modalCertImg) modalCertImg.src = '';
+        if (modalCertFrame) modalCertFrame.removeAttribute('src');
+        if (modalCertImg) modalCertImg.removeAttribute('src');
         syncBodyScrollLock();
       }, 300);
     }
@@ -3627,8 +3706,9 @@
       link.addEventListener('click', (e) => {
         const href = link.getAttribute('href');
         const card = link.closest('.cert-card, .p-6, .mb-10');
-        const title = card ? (card.querySelector('h3, h4')?.textContent || 'Sertifikat Resmi') : 'Sertifikat Resmi';
-        const issuer = card ? (card.querySelector('p')?.textContent || 'Dokumen Terverifikasi') : 'Dokumen Terverifikasi';
+        const isEn = currentLang === 'en';
+        const title = card ? (card.querySelector('h3, h4')?.textContent || (isEn ? 'Official Certificate' : 'Sertifikat Resmi')) : (isEn ? 'Official Certificate' : 'Sertifikat Resmi');
+        const issuer = card ? (card.querySelector('p')?.textContent || (isEn ? 'Verified Document' : 'Dokumen Terverifikasi')) : (isEn ? 'Verified Document' : 'Dokumen Terverifikasi');
         
         e.preventDefault();
         openCertModal(title.trim(), issuer.trim(), href);
@@ -3639,10 +3719,12 @@
     const terminalModal = document.getElementById('terminalModal');
     const terminalOutput = document.getElementById('terminalOutput');
     const terminalInput = document.getElementById('terminalInput');
+    let terminalCloseTimer = null;
 
     function toggleTerminalModal() {
       if (!terminalModal) return;
       if (terminalModal.classList.contains('hidden')) {
+        clearTimeout(terminalCloseTimer);
         terminalModal.classList.remove('hidden');
         terminalModal.classList.add('flex');
         syncBodyScrollLock();
@@ -3657,7 +3739,8 @@
         terminalModal.classList.add('opacity-0');
         terminalModal.querySelector('div')?.classList.remove('scale-100');
         terminalModal.querySelector('div')?.classList.add('scale-95');
-        setTimeout(() => {
+        clearTimeout(terminalCloseTimer);
+        terminalCloseTimer = setTimeout(() => {
           terminalModal.classList.add('hidden');
           terminalModal.classList.remove('flex');
           syncBodyScrollLock();
@@ -3678,11 +3761,13 @@
           terminalInput.value = '';
         }
       } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
         if (historyIndex > 0) {
           historyIndex--;
           terminalInput.value = commandHistory[historyIndex];
         }
       } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
         if (historyIndex < commandHistory.length - 1) {
           historyIndex++;
           terminalInput.value = commandHistory[historyIndex];
@@ -3817,9 +3902,9 @@
           response.innerHTML = `
             <div class="text-cyan-400 font-bold mb-1">📬 ${isEn ? "Zaki's Contact Channels" : 'Kontak Zaki'}:</div>
             <div>• Email: <a href="mailto:irsyadazaki77@gmail.com" class="text-brand-300 underline">irsyadazaki77@gmail.com</a></div>
-            <div>• WhatsApp: <a href="https://wa.me/6282198069550" target="_blank" class="text-emerald-400 underline">+62 821-9806-9550</a></div>
-            <div>• LinkedIn: <a href="https://www.linkedin.com/in/zaki-irsyada-putra-23870a29b" target="_blank" class="text-sky-400 underline">linkedin.com/in/zaki-irsyada-putra-23870a29b</a></div>
-            <div>• GitHub: <a href="https://github.com/irsyadazaki77-beep" target="_blank" class="text-blue-400 underline">github.com/irsyadazaki77-beep</a></div>
+            <div>• WhatsApp: <a href="https://wa.me/6282198069550" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">+62 821-9806-9550</a></div>
+            <div>• LinkedIn: <a href="https://www.linkedin.com/in/zaki-irsyada-putra-23870a29b" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">linkedin.com/in/zaki-irsyada-putra-23870a29b</a></div>
+            <div>• GitHub: <a href="https://github.com/irsyadazaki77-beep" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline">github.com/irsyadazaki77-beep</a></div>
           `;
           break;
 
@@ -3890,15 +3975,18 @@
     }, { passive: true });
 
     backToTopBtn?.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const scrollTarget = (document.body.scrollTop > 0 && document.documentElement.scrollTop === 0) ? document.body : window;
+      scrollTarget.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       playClickSound(750, 0.04);
     });
 
     // Global Keyboard Shortcuts (Escape to close modals, ` or Ctrl+K to toggle terminal)
     window.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      const isEditable = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) || document.activeElement?.isContentEditable;
       // Toggle developer terminal via ` or Ctrl+K
-      if ((e.key === '`' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) || 
-          (e.ctrlKey && e.key.toLowerCase() === 'k')) {
+      if ((e.key === '`' && !e.ctrlKey && !e.metaKey && !e.altKey && !isEditable) || 
+          ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
         e.preventDefault();
         toggleTerminalModal();
         return;
@@ -3909,6 +3997,14 @@
         closeCertModal();
         if (terminalModal && !terminalModal.classList.contains('hidden')) {
           toggleTerminalModal();
+        }
+        if (accentMenu && !accentMenu.classList.contains('hidden')) {
+          accentMenu.classList.add('hidden');
+          accentBtn?.setAttribute('aria-expanded', 'false');
+        }
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn?.setAttribute('aria-expanded', 'false');
         }
       }
 
@@ -4178,7 +4274,6 @@
       'contact.backToTop': 'Back to Top',
 
       'footer.line1': '© 2026 Zaki Irsyada Putra. Information Systems Undergraduate • Telkom University Surabaya.',
-      'modal.escHint': 'Press <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-[10px]">ESC</kbd> to close',
       'modal.prev': 'Previous',
       'modal.next': 'Next',
       'modal.certVerify': 'Official Document Verification',
@@ -4190,8 +4285,6 @@
       'term.tip': "Tip: Try typing 'skills', 'projects', 'awards', 'cv', or 'sudo hire' 😉",
       'term.placeholder': 'Type a command (e.g., help, skills, cv)...'
     };
-
-    let currentLang = localStorage.getItem('lang') === 'en' ? 'en' : 'id';
 
     function snapshotIdBaseline() {
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -4258,6 +4351,8 @@
       isDeleting = true;
       if (typewriterElement) {
         typewriterElement.textContent = roles[0];
+        clearTimeout(typeTimer);
+        typeTimer = setTimeout(typeEffect, 1400);
       }
 
       if (activeProjectId && projectModal && !projectModal.classList.contains('hidden')) {
