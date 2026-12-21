@@ -196,6 +196,29 @@
       transform: translateY(0);
     }
 
+    /* Kinetic type and featured-project image reveal */
+    @keyframes heroNameIn {
+      from { opacity: 0; transform: translateY(0.55em) rotate(2deg); filter: blur(8px); }
+      to { opacity: 1; transform: translateY(0) rotate(0); filter: blur(0); }
+    }
+    .hero-name-word {
+      display: inline-block;
+      opacity: 0;
+      animation: heroNameIn 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-name-word:nth-child(2) { animation-delay: 100ms; }
+    .hero-name-word:nth-child(3) { animation-delay: 190ms; }
+    .featured-media img {
+      transform: scale(1.075);
+      transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .featured-spotlight.reveal-visible .featured-media img {
+      transform: scale(1);
+    }
+    .featured-spotlight:hover .featured-media img {
+      transform: scale(1.035);
+    }
+
     /* Terminal retro scanline effect */
     .terminal-body {
       background-color: #0b0f19;
@@ -268,6 +291,15 @@
       }
       .reveal-on-scroll {
         opacity: 1 !important;
+        transform: none !important;
+      }
+      .hero-name-word {
+        opacity: 1;
+        animation: none;
+        filter: none;
+        transform: none;
+      }
+      .featured-media img {
         transform: none !important;
       }
     }
@@ -424,7 +456,7 @@
 
         <!-- Name & Dynamic Typewriter Headline -->
         <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15] mb-5">
-          Zaki Irsyada Putra
+          <span class="hero-name-word">Zaki</span> <span class="hero-name-word">Irsyada</span> <span class="hero-name-word">Putra</span>
         </h1>
         
         <div class="text-xl sm:text-3xl md:text-4xl font-bold text-slate-700 dark:text-slate-300 mb-6">
@@ -756,9 +788,9 @@
         </div>
 
         <!-- Featured project spotlight -->
-        <article class="relative mb-8 overflow-hidden rounded-[2rem] border border-indigo-200/70 dark:border-indigo-400/20 bg-gradient-to-br from-indigo-50 via-white to-violet-50 dark:from-indigo-950/70 dark:via-slate-900 dark:to-violet-950/50 shadow-xl shadow-indigo-950/5">
+        <article class="featured-spotlight reveal-on-scroll spotlight-card relative mb-8 overflow-hidden rounded-[2rem] border border-indigo-200/70 dark:border-indigo-400/20 bg-gradient-to-br from-indigo-50 via-white to-violet-50 dark:from-indigo-950/70 dark:via-slate-900 dark:to-violet-950/50 shadow-xl shadow-indigo-950/5">
           <div class="grid lg:grid-cols-[1.05fr_0.95fr]">
-            <div class="relative min-h-64 lg:min-h-[360px] overflow-hidden bg-slate-950">
+            <div class="featured-media relative min-h-64 lg:min-h-[360px] overflow-hidden bg-slate-950">
               <img src="assets/projects/ruangtenang.webp" alt="Pratinjau antarmuka RuangTenang.ai Studio" loading="lazy" width="1280" height="720" class="absolute inset-0 w-full h-full object-cover object-top">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
               <span class="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-slate-950/60 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
@@ -776,8 +808,8 @@
                 <span class="rounded-full border border-indigo-200 dark:border-indigo-400/20 bg-white/70 dark:bg-slate-950/40 px-3 py-1.5">Enkripsi AES-256-GCM</span>
               </div>
               <div class="mt-7 flex flex-wrap items-center gap-3">
-                <a href="https://ruangtenang.ai.studio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-600/20 transition hover:-translate-y-0.5 hover:bg-indigo-700">
-                  <i data-lucide="external-link" class="h-4 w-4"></i><span data-i18n="projects.spotlightDemo">Jelajahi RuangTenang</span>
+                <a href="https://ruangtenang.ai.studio" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-center gap-2 rounded-full bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-600/20 transition hover:-translate-y-0.5 hover:bg-indigo-700">
+                  <i data-lucide="arrow-up-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i><span data-i18n="projects.spotlightDemo">Jelajahi RuangTenang</span>
                 </a>
                 <a href="https://www.instagram.com/ruangtenang.platform/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full border border-pink-300 dark:border-pink-400/30 bg-pink-500/5 px-5 py-3 text-sm font-bold text-pink-700 dark:text-pink-300 transition hover:bg-pink-500/10">
                   <i data-lucide="instagram" class="h-4 w-4"></i>@ruangtenang.platform
