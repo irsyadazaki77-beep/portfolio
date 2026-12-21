@@ -53,7 +53,7 @@ Website portofolio profesional, modern, dan highly interactive yang merefleksika
 1. **[GPU: San Nabilo Open-World (Jakarta)](https://github.com/irsyadazaki77-beep/GPU)** ([Live Demo](https://gpu-xi.vercel.app/)) — Game Aksi Open-World 3D Bertema Jakarta Skala GTA V (Three.js 60fps, Chunked World Streaming, Rapier3D WASM Physics, 5-Star Police Escalation, Ekonomi Saham BAJSA, WebSocket Co-Op, SQLite WAL Cloud Save & Gemini AI NPC)
 2. **[Cryptex3D](https://github.com/irsyadazaki77-beep/cryptex3d)** — Zero-Backend Encrypted Dead-Drop & Interactive 3D Cyber-Vault untuk Kiroween 2026 Hackathon (AES-256-GCM, LSB PNG 1024×1024 Steganography, Spatial 3D Key, WebRTC P2P & Local AI Steganalysis)
 3. **[RuangLABmu](https://github.com/irsyadazaki77-beep/RuangLABmu)** ([Live Demo](https://ruanglabmu.ai.studio)) — Laboratorium Sains Virtual 3D WebGL (28 Modul Fisika, Kimia, Biologi & Astronomi), Solver RK4 60Hz, Mentor AI Sokratik + Vision (`Dr. LabMu`), Room PIN WebSocket & LMS
-4. **[RuangTenang Kampus v4.0](https://github.com/irsyadazaki77-beep/RuangTenang)** ([Live Demo](https://ruangtenang.ai.studio)) — Ekosistem Kesehatan Mental AI CBT (Gemini & Ollama Offline), RuangKerja Artifact Studio, Voice Defense Simulator & Enkripsi AES-256-GCM
+4. **[RuangTenang.ai Studio](https://github.com/irsyadazaki77-beep/RuangTenang)** ([Live Demo](https://ruangtenang.ai.studio), [Instagram @ruangtenang.platform](https://www.instagram.com/ruangtenang.platform/)) — Ekosistem Kesehatan Mental AI CBT (Gemini & Ollama Offline), RuangKerja Artifact Studio, Voice Defense Simulator & Enkripsi AES-256-GCM
 5. **[RuangPintar Edge](https://github.com/irsyadazaki77-beep/RuangPIntar)** ([Live Demo](https://ruangpintar.ai.studio)) — LMS Terdesentralisasi Offline-First Wilayah 3T Berbasis WebRTC P2P Mesh (`RPE1` 0 KB Kuota ISP), Single-Gateway AI + SQLite WAL Semantic Cache, Sneakernet USB & 6 Simulasi Vokasi
 6. **[ImpactGrid v1.0.0-rc1](https://github.com/irsyadazaki77-beep/impactgrid-prototype)** — Telkomsel RAN Autonomous Energy Operations Suite & DSS (O-RAN Non-RT RIC rApp, Fail-Safe 112 Drill <3d, Digital Twin, Peta GIS 38 Provinsi, SAP S/4HANA & GRI 302/305)
 7. **[SiKaya](https://github.com/irsyadazaki77-beep/SiKaya)** ([Live Demo](https://sikayaa.vercel.app/)) — Platform Edukasi Investasi & Analitik Portofolio Multi-Aset Berstandar Produksi (Trading Arena, Gemini Voice AI Advisor, Zero-Trust Firestore Rules & Ekspor PDF/Excel)
@@ -87,5 +87,6 @@ Website portofolio profesional, modern, dan highly interactive yang merefleksika
 - **Email:** [irsyadazaki77@gmail.com](mailto:irsyadazaki77@gmail.com)
 - **WhatsApp:** [+62 821-9806-9550](https://wa.me/6282198069550)
 - **GitHub:** [@irsyadazaki77-beep](https://github.com/irsyadazaki77-beep)
+- **Instagram RuangTenang:** [@ruangtenang.platform](https://www.instagram.com/ruangtenang.platform/)
 - **CV ATS (ID & EN):** Tersedia di repositori ([ID PDF](CV_Zaki_Irsyada_Putra.pdf) | [EN PDF](CV_Zaki_Irsyada_Putra_EN.pdf))
 - **Lokasi:** Surabaya, Jawa Timur & Timika, Papua Tengah
