@@ -25,6 +25,7 @@ Website portofolio profesional, modern, dan highly interactive yang merefleksika
 - 📊 **Scroll Reading Progress Bar**: Indikator persentase pembacaan halaman di bagian paling atas layar.
 - 🔢 **Animated Stats Counter**: Angka statistik beranimasi menghitung naik (*count-up*) saat di-scroll ke viewport.
 - 🪟 **Interactive Project Deep-Dive Modal**: Pratinjau UI screenshot 16:9, detail arsitektur, tantangan teknis, dan solusi tanpa meninggalkan halaman web.
+- ✨ **Curated Project Showcase**: Sorotan produk RuangTenang.ai Studio dan tiga proyek unggulan di tampilan awal; seluruh proyek tetap tersedia lewat filter, pencarian, atau tombol tampilkan semua.
 - 📜 **In-Page CV & Certificate Viewer Modal**: Pratinjau langsung CV ATS (ID & EN) serta sertifikat resmi (PDF/JPG/PNG) dengan tombol unduh dan buka layar penuh.
 - 🌐 **Bilingual `ID / EN` Switcher**: Pergantian bahasa instan (Bahasa Indonesia & English) di navbar tersimpan di `localStorage`, sekaligus menyesuaikan berkas CV ATS.
 - 💻 **Developer Terminal CLI Easter-Egg (`>_ Terminal Zaki`)**: Terminal interaktif di pojok kanan bawah yang mendukung perintah `help`, `about`, `skills`, `projects`, `awards`, `certs`, `cv`, `contact`, dan `sudo hire`!

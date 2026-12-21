@@ -431,12 +431,12 @@
           <span class="bg-gradient-to-r from-brand-600 via-indigo-500 to-purple-500 bg-clip-text text-transparent" id="typewriter">Software &amp; AI Systems Engineer</span>
         </div>
         
-        <p class="max-w-3xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8" data-i18n="hero.subtitle" data-i18n-html="true">
-          Mengembangkan solusi teknologi <strong>end-to-end</strong>: mulai dari laboratorium sains virtual 3D WebGL &amp; mentor AI Sokratik (<strong>RuangLABmu</strong>), LMS P2P WebRTC offline-first untuk wilayah 3T (<strong>RuangPintar Edge</strong>), ekosistem kesehatan mental berprivasi ketat (<strong>RuangTenang.ai Studio</strong>), hingga sistem operasi energi otonom &amp; DSS jaringan telekomunikasi (<strong>ImpactGrid</strong>).
+        <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-7" data-i18n="hero.subtitle" data-i18n-html="true">
+          Saya membangun produk digital yang memadukan rekayasa full-stack, AI terapan, dan desain yang berorientasi pada manusia.
         </p>
 
         <!-- Location & Contact Badges -->
-        <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs text-slate-600 dark:text-slate-400 mb-10 font-medium">
+        <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs text-slate-600 dark:text-slate-400 mb-7 font-medium">
           <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/70 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
             <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-600 dark:text-brand-400"></i> Surabaya &amp; Timika, Indonesia
           </span>
@@ -458,10 +458,6 @@
             <span data-i18n="hero.ctaProjects">Lihat Karya &amp; Proyek</span>
             <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
           </a>
-          <button id="previewCvHeroBtn" onclick="openCvPreview()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-brand-500/40 bg-brand-500/10 hover:bg-brand-500/20 text-brand-700 dark:text-brand-300 font-semibold px-6 py-3.5 rounded-full transition-all">
-            <i data-lucide="eye" class="w-4 h-4"></i>
-            <span data-i18n="hero.previewCv">Pratinjau CV</span>
-          </button>
           <a id="heroCvDownloadLink" href="CV_Zaki_Irsyada_Putra.pdf" download="CV_Zaki_Irsyada_Putra.pdf" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-slate-300 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-800 dark:text-slate-200 font-semibold px-6 py-3.5 rounded-full transition-all">
             <i data-lucide="file-down" class="w-4 h-4 text-brand-600"></i>
             <span data-i18n="hero.downloadCv">Unduh CV (PDF)</span>
@@ -747,7 +743,7 @@
           <div>
             <span class="text-brand-600 dark:text-brand-400 text-xs font-bold uppercase tracking-wider" data-i18n="projects.eyebrow">Rekayasa &amp; Inovasi</span>
             <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2" data-i18n="projects.title">Proyek Unggulan</h2>
-            <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-i18n="projects.subtitle">Sistem 3D WebGL, LMS P2P offline-first, platform AI berstandar produksi, dan studi kasus kompetisi nasional.</p>
+            <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-i18n="projects.subtitle">Beberapa proyek unggulan tampil di depan; gunakan kategori atau pencarian untuk menjelajahi seluruh karya.</p>
           </div>
 
           <!-- Category Filter Buttons -->
@@ -758,6 +754,38 @@
             <button data-filter="data-edtech" class="filter-btn px-3.5 py-2 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all inline-flex items-center gap-1.5"><span>Data &amp; EdTech</span><span class="filter-count px-1.5 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-[10px] font-mono">5</span></button>
           </div>
         </div>
+
+        <!-- Featured project spotlight -->
+        <article class="relative mb-8 overflow-hidden rounded-[2rem] border border-indigo-200/70 dark:border-indigo-400/20 bg-gradient-to-br from-indigo-50 via-white to-violet-50 dark:from-indigo-950/70 dark:via-slate-900 dark:to-violet-950/50 shadow-xl shadow-indigo-950/5">
+          <div class="grid lg:grid-cols-[1.05fr_0.95fr]">
+            <div class="relative min-h-64 lg:min-h-[360px] overflow-hidden bg-slate-950">
+              <img src="assets/projects/ruangtenang.webp" alt="Pratinjau antarmuka RuangTenang.ai Studio" loading="lazy" width="1280" height="720" class="absolute inset-0 w-full h-full object-cover object-top">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+              <span class="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-slate-950/60 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+                <i data-lucide="sparkles" class="h-4 w-4 text-violet-300"></i>
+                <span data-i18n="projects.spotlightLabel">Sorotan Produk</span>
+              </span>
+            </div>
+            <div class="flex flex-col justify-center p-6 sm:p-9 lg:p-11">
+              <span class="text-xs font-bold uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-300">AI Mental Wellness &amp; Creative Workspace</span>
+              <h3 class="mt-3 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white">RuangTenang.ai Studio</h3>
+              <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-700 dark:text-slate-300" data-i18n="projects.spotlightDesc">Ruang refleksi berbantuan AI dan studio kerja kreatif yang dirancang dengan privasi sebagai dasar.</p>
+              <div class="mt-5 flex flex-wrap gap-2 text-sm font-medium text-slate-700 dark:text-slate-200">
+                <span class="rounded-full border border-indigo-200 dark:border-indigo-400/20 bg-white/70 dark:bg-slate-950/40 px-3 py-1.5">AI reflektif</span>
+                <span class="rounded-full border border-indigo-200 dark:border-indigo-400/20 bg-white/70 dark:bg-slate-950/40 px-3 py-1.5">RuangKerja Studio</span>
+                <span class="rounded-full border border-indigo-200 dark:border-indigo-400/20 bg-white/70 dark:bg-slate-950/40 px-3 py-1.5">Enkripsi AES-256-GCM</span>
+              </div>
+              <div class="mt-7 flex flex-wrap items-center gap-3">
+                <a href="https://ruangtenang.ai.studio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-600/20 transition hover:-translate-y-0.5 hover:bg-indigo-700">
+                  <i data-lucide="external-link" class="h-4 w-4"></i><span data-i18n="projects.spotlightDemo">Jelajahi RuangTenang</span>
+                </a>
+                <a href="https://www.instagram.com/ruangtenang.platform/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full border border-pink-300 dark:border-pink-400/30 bg-pink-500/5 px-5 py-3 text-sm font-bold text-pink-700 dark:text-pink-300 transition hover:bg-pink-500/10">
+                  <i data-lucide="instagram" class="h-4 w-4"></i>@ruangtenang.platform
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <!-- Live GitHub Snapshot & Project Search Bar -->
         <div class="mb-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 p-4 rounded-2xl bg-white/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-sm shadow-sm">
@@ -789,7 +817,7 @@
           <!-- Instant Search Input -->
           <div class="relative w-full lg:w-72 shrink-0">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input type="search" id="projectSearchInput" data-i18n-placeholder="projects.searchPlaceholder" placeholder="Cari proyek atau tech (Three.js, AI...)" class="w-full pl-10 pr-4 py-2 text-xs rounded-xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-all">
+            <input type="search" id="projectSearchInput" data-i18n-placeholder="projects.searchPlaceholder" placeholder="Cari proyek atau tech (Three.js, AI...)" class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-all">
           </div>
         </div>
 
@@ -805,7 +833,7 @@
               <img src="assets/projects/gpu.webp" alt="Tampilan Game Open-World 3D GPU: San Nabilo Jakarta" loading="lazy" width="1280" height="720" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105 z-[1]">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent z-[2] pointer-events-none"></div>
               <span class="absolute top-3 right-3 z-[3] px-2.5 py-0.5 rounded-full bg-emerald-600/90 border border-emerald-300/40 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm shadow-sm">NEW • Live Demo</span>
-              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-[10px] font-mono backdrop-blur-sm">
+              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-xs font-medium backdrop-blur-sm">
                 <i data-lucide="cpu" class="w-3 h-3 text-amber-400"></i>
                 <span data-i18n="proj.gpu.metric">60 FPS Three.js • Rapier3D WASM • Co-Op WS</span>
               </span>
@@ -813,17 +841,17 @@
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-bold text-orange-600 dark:text-orange-400 uppercase tracking-wider">3D Open-World &amp; Physics AI</span>
-                  <span class="text-[10px] font-mono text-slate-400">Nov 2026</span>
+                  <span class="text-[11px] font-bold text-orange-600 dark:text-orange-400 uppercase tracking-wider">3D Open-World &amp; Physics AI</span>
+                  <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Nov 2026</span>
                 </div>
                 <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">GPU: San Nabilo Open-World</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.gpu.desc">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.gpu.desc">
                   Game aksi open-world 3D bertema Jakarta berskala GTA V dengan Chunked World Streaming (250m×250m), fisika Rapier3D WASM, 5-Star Police Escalation, ekonomi saham BAJSA, WebSocket Co-Op, serta dialog NPC Gemini AI.
                 </p>
                 <div class="flex flex-wrap gap-1.5 mb-6">
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Three.js &amp; Rapier3D</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">WebSocket Co-Op</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">SQLite WAL &amp; GenAI</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Three.js &amp; Rapier3D</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">WebSocket Co-Op</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">SQLite WAL &amp; GenAI</span>
                 </div>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800/80 gap-2">
@@ -854,7 +882,7 @@
               <img src="assets/projects/cryptex3d.webp" alt="Pratinjau Brankas Siber 3D Cryptex3D" loading="lazy" width="1280" height="720" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105 z-[1]">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent z-[2] pointer-events-none"></div>
               <span class="absolute top-3 right-3 z-[3] px-2.5 py-0.5 rounded-full bg-cyan-600/90 border border-cyan-300/40 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm shadow-sm">NEW • Kiroween 2026</span>
-              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-[10px] font-mono backdrop-blur-sm">
+              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-xs font-medium backdrop-blur-sm">
                 <i data-lucide="shield-alert" class="w-3 h-3 text-emerald-400"></i>
                 <span data-i18n="proj.cryptex3d.metric">AES-256-GCM • LSB Stego • Spatial 3D Key</span>
               </span>
@@ -862,17 +890,17 @@
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">Zero-Knowledge Security &amp; 3D</span>
-                  <span class="text-[10px] font-mono text-slate-400">Nov 2026</span>
+                  <span class="text-[11px] font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">Zero-Knowledge Security &amp; 3D</span>
+                  <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Nov 2026</span>
                 </div>
                 <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Cryptex3D — Cyber-Vault</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.cryptex3d.desc">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.cryptex3d.desc">
                   Dead-drop terenkripsi zero-backend dalam wujud brankas 3D interaktif (Kiroween 2026): enkripsi AES-256-GCM, steganografi LSB PNG 1024×1024, Spatial 3D Key, transfer P2P WebRTC, serta audit steganalisis AI lokal.
                 </p>
                 <div class="flex flex-wrap gap-1.5 mb-6">
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">React Three Fiber</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Web Workers Crypto</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">WebRTC &amp; Stego AI</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">React Three Fiber</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Web Workers Crypto</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">WebRTC &amp; Stego AI</span>
                 </div>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800/80 gap-2">
@@ -897,7 +925,7 @@
               <img src="assets/projects/ruanglabmu.webp" alt="Tampilan Simulasi 3D Fisika RuangLABmu" loading="lazy" width="1280" height="720" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 z-[1]">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent z-[2] pointer-events-none"></div>
               <span class="absolute top-3 right-3 z-[3] px-2.5 py-0.5 rounded-full bg-emerald-600/90 border border-emerald-300/40 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm shadow-sm">NEW • Nov 2026</span>
-              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-[10px] font-mono backdrop-blur-sm">
+              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-xs font-medium backdrop-blur-sm">
                 <i data-lucide="gauge" class="w-3 h-3 text-cyan-400"></i>
                 <span data-i18n="proj.ruanglabmu.metric">28 Modul 3D • 60Hz RK4 • 50/50 Tests</span>
               </span>
@@ -905,18 +933,18 @@
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">3D WebGL &amp; Socratic AI LMS</span>
-                  <span class="text-[10px] font-mono text-slate-400">v2.1 • 2026</span>
+                  <span class="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">3D WebGL &amp; Socratic AI LMS</span>
+                  <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">v2.1 • 2026</span>
                 </div>
                 <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">RuangLABmu</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.ruanglabmu.desc">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.ruanglabmu.desc">
                   Masalah keterbatasan alat praktikum sekolah dijawab lewat lab virtual 3D interaktif (Fisika, Kimia, Biologi, Astronomi), solver Web Worker RK4 60Hz, serta mentor Sokratik &amp; Vision AI (Dr. LabMu) dengan kolaborasi PIN WebSocket.
                 </p>
                 <div class="flex flex-wrap gap-1.5 mb-6">
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Three.js WebGL</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">React 19</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">WebSocket</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Gemini Vision</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Three.js WebGL</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">React 19</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">WebSocket</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Gemini Vision</span>
                 </div>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800/80 gap-2">
@@ -946,8 +974,8 @@
               </div>
               <img src="assets/projects/ruangtenang.webp" alt="Antarmuka RuangTenang & RuangKerja Studio" loading="lazy" width="1280" height="720" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 z-[1]">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent z-[2] pointer-events-none"></div>
-              <span class="absolute top-3 right-3 z-[3] px-2.5 py-0.5 rounded-full bg-indigo-600/90 border border-indigo-300/40 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">v4.0 • AI Studio</span>
-              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-[10px] font-mono backdrop-blur-sm">
+              <span class="absolute top-3 right-3 z-[3] px-3 py-1 rounded-full bg-indigo-600/90 border border-indigo-300/40 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">v4.0 • AI Studio</span>
+              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-xs font-medium backdrop-blur-sm">
                 <i data-lucide="shield-check" class="w-3 h-3 text-emerald-400"></i>
                 <span data-i18n="proj.ruangtenang.metric">AI CBT • AES-256-GCM • PHQ-9/GAD-7</span>
               </span>
@@ -955,18 +983,18 @@
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider">Full-Stack Web &amp; Privacy AI</span>
-                  <span class="text-[10px] font-mono text-slate-400">v4.0 • Nov 2026</span>
+                  <span class="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider">Full-Stack Web &amp; Privacy AI</span>
+                  <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">v4.0 • Nov 2026</span>
                 </div>
                 <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">RuangTenang.ai Studio</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.ruangtenang.desc">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.ruangtenang.desc">
                   Menjaga kesehatan mental &amp; produktivitas akademik mahasiswa lewat AI CBT reflektif (Gemini &amp; Ollama offline zero-egress), RuangKerja Studio (Monaco, Tiptap, ekspor DOCX/PPTX), serta enkripsi AES-256-GCM.
                 </p>
                 <div class="flex flex-wrap gap-1.5 mb-6">
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">React 19</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Gemini &amp; Ollama</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">AES-256-GCM</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Prisma &amp; Docker</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">React 19</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Gemini &amp; Ollama</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">AES-256-GCM</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Prisma &amp; Docker</span>
                 </div>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800/80 gap-2">
@@ -1001,7 +1029,7 @@
               <img src="assets/projects/ruangpintar.webp" alt="Dashboard RuangPintar Edge P2P Mesh LMS" loading="lazy" width="1280" height="720" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 z-[1]">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent z-[2] pointer-events-none"></div>
               <span class="absolute top-3 right-3 z-[3] px-2.5 py-0.5 rounded-full bg-teal-600/90 border border-teal-300/40 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">NEW • Nov 2026</span>
-              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-[10px] font-mono backdrop-blur-sm">
+              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-xs font-medium backdrop-blur-sm">
                 <i data-lucide="cpu" class="w-3 h-3 text-teal-400"></i>
                 <span data-i18n="proj.ruangpintar.metric">0 KB Kuota ISP • 16-Chunk Mesh • SQLite Cache</span>
               </span>
@@ -1009,18 +1037,18 @@
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider">WebRTC P2P &amp; Edge AI (3T)</span>
-                  <span class="text-[10px] font-mono text-slate-400">Nov 2026</span>
+                  <span class="text-[11px] font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider">WebRTC P2P &amp; Edge AI (3T)</span>
+                  <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Nov 2026</span>
                 </div>
                 <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">RuangPintar Edge</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.ruangpintar.desc">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.ruangpintar.desc">
                   Membuka akses belajar &amp; AI di sekolah 3T tanpa kuota internet siswa via WebRTC DataChannel Mesh (16 chunk biner RPE1), cache semantik SQLite WAL 0 ms, serta Sneakernet USB &amp; 6 simulasi sains kepulauan.
                 </p>
                 <div class="flex flex-wrap gap-1.5 mb-6">
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">WebRTC P2P</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">SQLite WAL</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">PWA IndexedDB</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Gemini AI</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">WebRTC P2P</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">SQLite WAL</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">PWA IndexedDB</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Gemini AI</span>
                 </div>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800/80 gap-2">
@@ -1051,7 +1079,7 @@
               <img src="assets/projects/impactgrid.webp" alt="Dashboard Enterprise DSS ImpactGrid Telkomsel" loading="lazy" width="1280" height="720" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 z-[1]">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent z-[2] pointer-events-none"></div>
               <span class="absolute top-3 right-3 z-[3] px-2.5 py-0.5 rounded-full bg-rose-600/90 border border-rose-300/40 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">v1.0-rc1 • Nov 2026</span>
-              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-[10px] font-mono backdrop-blur-sm">
+              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-xs font-medium backdrop-blur-sm">
                 <i data-lucide="trending-up" class="w-3 h-3 text-emerald-400"></i>
                 <span data-i18n="proj.impactgrid.metric">+Rp41,48B 5-Yr NPV • 62/62 Unit Tests</span>
               </span>
@@ -1059,17 +1087,17 @@
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Enterprise DSS &amp; O-RAN</span>
-                  <span class="text-[10px] font-mono text-slate-400">Nov 2026</span>
+                  <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Enterprise DSS &amp; O-RAN</span>
+                  <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Nov 2026</span>
                 </div>
                 <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">ImpactGrid — Telkomsel RAN</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.impactgrid.desc">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.impactgrid.desc">
                   Memitigasi beban listrik &amp; Scope 2 Telkomsel via O-RAN Non-RT RIC rApp (&gt;75% SLA Guard, Fail-Safe 112 &lt;3d), Bayesian Digital Twin, GIS 38 provinsi, jurnal SAP IFRS 16, serta audit ESG GRI 302/305.
                 </p>
                 <div class="flex flex-wrap gap-1.5 mb-6">
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">O-RAN &amp; Digital Twin</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Leaflet GIS</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Express 5 &amp; GenAI</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">O-RAN &amp; Digital Twin</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Leaflet GIS</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Express 5 &amp; GenAI</span>
                 </div>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800/80 gap-2">
@@ -1094,7 +1122,7 @@
               <img src="assets/projects/sikaya.webp" alt="Antarmuka Platform Investasi SiKaya" loading="lazy" width="1280" height="720" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 z-[1]">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent z-[2] pointer-events-none"></div>
               <span class="absolute top-3 right-3 z-[3] px-2.5 py-0.5 rounded-full bg-emerald-600/90 border border-emerald-300/40 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">Live • Verified</span>
-              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-[10px] font-mono backdrop-blur-sm">
+              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-xs font-medium backdrop-blur-sm">
                 <i data-lucide="check-circle-2" class="w-3 h-3 text-emerald-400"></i>
                 <span data-i18n="proj.sikaya.metric">25/25 API Tests • Zero-Trust Firebase Rules</span>
               </span>
@@ -1102,17 +1130,17 @@
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">Full-Stack Fintech &amp; AI</span>
-                  <span class="text-[10px] font-mono text-slate-400">Nov 2026</span>
+                  <span class="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">Full-Stack Fintech &amp; AI</span>
+                  <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Nov 2026</span>
                 </div>
                 <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">SiKaya — Multi-Asset Platform</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.sikaya.desc">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.sikaya.desc">
                   Simulasi trading multi-aset bebas risiko (Saham, Crypto, Obligasi, Emas) dengan Gemini Voice AI Advisor, cache pasar SWR, Zero-Trust Firestore Rules, serta uji E2E Playwright &amp; aksesibilitas Axe WCAG.
                 </p>
                 <div class="flex flex-wrap gap-1.5 mb-6">
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">React 19 &amp; Express</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Firebase Rules</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Gemini Voice AI</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">React 19 &amp; Express</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Firebase Rules</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Gemini Voice AI</span>
                 </div>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800/80 gap-2">
@@ -1143,7 +1171,7 @@
               <img src="assets/projects/zigame2.webp" alt="Perpustakaan 39 Game Arcade ZiGame 2.0" loading="lazy" width="1280" height="720" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 z-[1]">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent z-[2] pointer-events-none"></div>
               <span class="absolute top-3 right-3 z-[3] px-2.5 py-0.5 rounded-full bg-fuchsia-600/90 border border-fuchsia-300/40 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">NEW • Nov 2026</span>
-              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-[10px] font-mono backdrop-blur-sm">
+              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-xs font-medium backdrop-blur-sm">
                 <i data-lucide="trophy" class="w-3 h-3 text-amber-400"></i>
                 <span data-i18n="proj.zigame2.metric">39 Games (2D/3D) • Server Anti-Cheat • Elo/MMR</span>
               </span>
@@ -1151,17 +1179,17 @@
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider">Game Platform &amp; Anti-Cheat</span>
-                  <span class="text-[10px] font-mono text-slate-400">v2.0 • Nov 2026</span>
+                  <span class="text-[11px] font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider">Game Platform &amp; Anti-Cheat</span>
+                  <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">v2.0 • Nov 2026</span>
                 </div>
                 <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">ZiGame 2.0 — Web Arcade</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.zigame2.desc">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.zigame2.desc">
                   Menghimpun 39 mini-game 2D/3D (React 19 + Three.js) di atas SDK 60 FPS yang anti-manipulasi skor lewat nonce server-authoritative, ledger koin idempoten (X-Idempotency-Key), serta matchmaking Elo/MMR Firestore.
                 </p>
                 <div class="flex flex-wrap gap-1.5 mb-6">
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">39 Games (2D/3D)</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Anti-Cheat Nonce</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Firestore &amp; Express</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">39 Games (2D/3D)</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Anti-Cheat Nonce</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Firestore &amp; Express</span>
                 </div>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800/80 gap-2">
@@ -1192,7 +1220,7 @@
               <img src="assets/projects/voxelverse.webp" alt="Tampilan Dunia Voxel 3D VoxelVerse" loading="lazy" width="1280" height="720" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105 z-[1]">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent z-[2] pointer-events-none"></div>
               <span class="absolute top-3 right-3 z-[3] px-2.5 py-0.5 rounded-full bg-violet-600/90 border border-violet-300/40 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">Live Demo</span>
-              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-[10px] font-mono backdrop-blur-sm">
+              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-xs font-medium backdrop-blur-sm">
                 <i data-lucide="boxes" class="w-3 h-3 text-violet-400"></i>
                 <span data-i18n="proj.voxelverse.metric">17 Bioma 3D • Web Worker Meshing • Tauri</span>
               </span>
@@ -1200,17 +1228,17 @@
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wider">3D Engine &amp; AI World</span>
-                  <span class="text-[10px] font-mono text-slate-400">Nov 2026</span>
+                  <span class="text-[11px] font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wider">3D Engine &amp; AI World</span>
+                  <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Nov 2026</span>
                 </div>
                 <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">VoxelVerse 3D Survival</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.voxelverse.desc">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.voxelverse.desc">
                   Game sandbox open-world 3D prosedural di browser (Three.js + Web Worker greedy meshing) berisi 17 bioma dinamis, creature AI, multiplayer WebSocket otoritatif server, dan paket desktop Tauri (Rust).
                 </p>
                 <div class="flex flex-wrap gap-1.5 mb-6">
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Three.js &amp; TS</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">WebSocket &amp; Tauri</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Gemini AI</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Three.js &amp; TS</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">WebSocket &amp; Tauri</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Gemini AI</span>
                 </div>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800/80 gap-2">
@@ -1240,7 +1268,7 @@
               </div>
               <img src="assets/projects/omnitraf.webp" alt="Command Center Lalu Lintas OmniTRAF Surabaya" loading="lazy" width="1280" height="720" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 z-[1]">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent z-[2] pointer-events-none"></div>
-              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-[10px] font-mono backdrop-blur-sm">
+              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-xs font-medium backdrop-blur-sm">
                 <i data-lucide="radio" class="w-3 h-3 text-sky-400"></i>
                 <span data-i18n="proj.omnitraf.metric">300ms Stream • Leaflet GIS • IPCC 2006</span>
               </span>
@@ -1248,17 +1276,17 @@
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-bold text-sky-600 dark:text-sky-400 uppercase tracking-wider">Telemetry &amp; Command UI</span>
-                  <span class="text-[10px] font-mono text-slate-400">Surabaya SITS</span>
+                  <span class="text-[11px] font-bold text-sky-600 dark:text-sky-400 uppercase tracking-wider">Telemetry &amp; Command UI</span>
+                  <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Surabaya SITS</span>
                 </div>
                 <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">OmniTRAF Surabaya</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.omnitraf.desc">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.omnitraf.desc">
                   Pusat kendali lalu lintas adaptif Surabaya (Socket.io 300ms telemetry, Leaflet GIS, Edge Vision HUD 60 FPS, kalkulator emisi IPCC 2006) untuk memantau kemacetan dan rute prioritas ambulans.
                 </p>
                 <div class="flex flex-wrap gap-1.5 mb-6">
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Socket.io &amp; GIS</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Edge Vision HUD</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Express &amp; PWA</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Socket.io &amp; GIS</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Edge Vision HUD</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Express &amp; PWA</span>
                 </div>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800/80 gap-2">
@@ -1282,7 +1310,7 @@
               </div>
               <img src="assets/projects/uot.webp" alt="Antarmuka Platform Belajar Universe Of Tech" loading="lazy" width="1280" height="720" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 z-[1]">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent z-[2] pointer-events-none"></div>
-              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-[10px] font-mono backdrop-blur-sm">
+              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-xs font-medium backdrop-blur-sm">
                 <i data-lucide="book-open-check" class="w-3 h-3 text-cyan-400"></i>
                 <span data-i18n="proj.uot.metric">21 Jalur &amp; 252 Pelajaran • OpenAPI • Gemini</span>
               </span>
@@ -1290,17 +1318,17 @@
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">EdTech &amp; Learning Hub</span>
-                  <span class="text-[10px] font-mono text-slate-400">EdTech</span>
+                  <span class="text-[11px] font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">EdTech &amp; Learning Hub</span>
+                  <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">EdTech</span>
                 </div>
                 <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">UOT — Universe Of Tech</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.uot.desc">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.uot.desc">
                   Platform belajar teknologi terstruktur (21 jalur &amp; 252 materi coding), persiapan ujian SNBT/TKA, serta pelestarian bahasa daerah secara interaktif dengan kontrak OpenAPI &amp; Gemini AI.
                 </p>
                 <div class="flex flex-wrap gap-1.5 mb-6">
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">OpenAPI &amp; DB</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Design System</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Gemini API</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">OpenAPI &amp; DB</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Design System</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Gemini API</span>
                 </div>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800/80 gap-2">
@@ -1325,7 +1353,7 @@
               <img src="assets/projects/mywall.webp" alt="Antarmuka My Wall Retro 2008 Realtime Social Feed" loading="lazy" width="1280" height="720" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 z-[1]">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent z-[2] pointer-events-none"></div>
               <span class="absolute top-3 right-3 z-[3] px-2.5 py-0.5 rounded-full bg-emerald-600/90 border border-emerald-300/40 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">Live Demo</span>
-              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-[10px] font-mono backdrop-blur-sm">
+              <span class="absolute bottom-2.5 left-3 z-[3] inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-white/15 text-slate-100 text-xs font-medium backdrop-blur-sm">
                 <i data-lucide="radio" class="w-3 h-3 text-sky-400"></i>
                 <span data-i18n="proj.mywall.metric">Next.js 16 • Supabase Realtime • RLS</span>
               </span>
@@ -1333,17 +1361,17 @@
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">Full-Stack Realtime Web</span>
-                  <span class="text-[10px] font-mono text-slate-400">Nov 2026</span>
+                  <span class="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">Full-Stack Realtime Web</span>
+                  <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Nov 2026</span>
                 </div>
                 <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">My Wall — Retro Social Feed</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.mywall.desc">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="proj.mywall.desc">
                   Aplikasi dinding sosial bergaya Facebook 2008 yang diperbarui secara real-time menggunakan Next.js 16, React 19, Tailwind CSS v4, serta Supabase PostgreSQL Realtime dengan kebijakan Row Level Security (RLS).
                 </p>
                 <div class="flex flex-wrap gap-1.5 mb-6">
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Next.js 16</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Supabase Realtime</span>
-                  <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">PostgreSQL RLS</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Next.js 16</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Supabase Realtime</span>
+                  <span class="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">PostgreSQL RLS</span>
                 </div>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800/80 gap-2">
@@ -1372,6 +1400,12 @@
           <i data-lucide="search-x" class="w-8 h-8 text-slate-400 mx-auto mb-3"></i>
           <p class="text-sm font-semibold text-slate-700 dark:text-slate-200" data-i18n="projects.emptyTitle">Tidak ada proyek yang cocok dengan pencarian Anda.</p>
           <button id="resetProjectFilterBtn" class="mt-3 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors" data-i18n="filter.reset">Reset Pencarian</button>
+        </div>
+        <div id="projectExpandContainer" class="mt-8 flex justify-center">
+          <button id="projectToggleBtn" type="button" class="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 px-5 py-3 text-sm font-bold text-slate-700 dark:text-slate-200 shadow-sm transition hover:border-brand-500/50 hover:text-brand-600 dark:hover:text-brand-300">
+            <span id="projectToggleLabel">Tampilkan semua 12 proyek</span>
+            <i id="projectToggleIcon" data-lucide="chevron-down" class="h-4 w-4 transition-transform"></i>
+          </button>
         </div>
 
         <!-- Additional Desktop & UI/UX Prototypes Strip -->
@@ -1506,21 +1540,21 @@
 
           <div class="grid md:grid-cols-3 gap-6">
             <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-              <span class="text-[10px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider" data-i18n="edu.e1Date">2025 — Sekarang</span>
+              <span class="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider" data-i18n="edu.e1Date">2025 — Sekarang</span>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white mt-1">Telkom University Surabaya</h4>
               <p class="text-xs text-slate-500 mt-1" data-i18n="edu.e1Deg">S1 Sistem Informasi</p>
               <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-2 leading-relaxed" data-i18n="edu.e1Focus">Fokus: Full-Stack Engineering, Applied AI &amp; Analitik Data Enterprise</p>
             </div>
 
             <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-              <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">2022 — 2025</span>
+              <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">2022 — 2025</span>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white mt-1">SMA Muhammadiyah 1 Gresik</h4>
               <p class="text-xs text-slate-500 mt-1" data-i18n="edu.e2Deg">Jurusan MIPA</p>
               <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-2 leading-relaxed" data-i18n="edu.e2Focus">Program Terapan: Applied Programming — Prodistik ITS (2025)</p>
             </div>
 
             <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-              <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">2019 — 2022</span>
+              <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">2019 — 2022</span>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white mt-1">SMP Integral Hidayatullah Timika</h4>
               <p class="text-xs text-slate-500 mt-1" data-i18n="edu.e3Deg">Pendidikan Dasar</p>
             </div>
@@ -1594,7 +1628,7 @@
                 BCC TDC Summit Fest 2026
               </h4>
               <p class="text-xs text-brand-600 dark:text-brand-400 font-semibold mb-2">Institut Teknologi Sepuluh Nopember (ITS) • Team Leader</p>
-              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.tdc26Desc">
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.tdc26Desc">
                 Lolos ke babak Semi-Finalis nasional sebagai Team Leader pada studi kasus ESG Telkomsel (optimasi efisiensi energi RAN &amp; dekarbonisasi), yang diwujudkan menjadi sistem DSS ImpactGrid.
               </p>
             </div>
@@ -1619,7 +1653,7 @@
                 DECISION 2026 — Business Plan Competition
               </h4>
               <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mb-2">Fakultas Peternakan &amp; Pertanian • Universitas Diponegoro (UNDIP)</p>
-              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.decDesc">
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.decDesc">
                 Berhasil melaju sebagai Finalis 10 Besar Nasional pada Diponegoro Creative Business Competition (DECISION) 2026 kategori Business Plan tingkat mahasiswa se-Indonesia.
               </p>
             </div>
@@ -1644,7 +1678,7 @@
                 YED UI Business Plan Competition
               </h4>
               <p class="text-xs text-brand-600 dark:text-brand-400 font-semibold mb-2">BEM FMIPA Universitas Indonesia (UI)</p>
-              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.y1Desc">
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.y1Desc">
                 Berhasil lolos ke tahap Semifinal tingkat mahasiswa nasional dalam kompetisi perencanaan bisnis dan validasi produk yang diselenggarakan oleh Universitas Indonesia.
               </p>
             </div>
@@ -1669,7 +1703,7 @@
                 Business Model Canvas DIGITOPIA 4.0
               </h4>
               <p class="text-xs text-cyan-600 dark:text-cyan-400 font-semibold mb-2">Telkom University Surabaya</p>
-              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.d2Desc">
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.d2Desc">
                 Mencapai babak Semi Final pada kompetisi BMC DIGITOPIA FAIR 4.0 atas inovasi dan perancangan model bisnis teknologi yang berdampak.
               </p>
             </div>
@@ -1694,7 +1728,7 @@
                 IMAGEPRENEUR 2025 — Tech for Change
               </h4>
               <p class="text-xs text-pink-600 dark:text-pink-400 font-semibold mb-2">Universitas Pendidikan Indonesia (UPI)</p>
-              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.i3Desc" data-i18n-html="true">
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.i3Desc" data-i18n-html="true">
                 Semifinalis tim Kacamata Usang pada kompetisi inovasi bisnis berkelanjutan: <em>"Driving Sustainable Innovation Towards a Better Future"</em>.
               </p>
             </div>
@@ -1719,7 +1753,7 @@
                 Innovate Fest 2025 — BMC Competition
               </h4>
               <p class="text-xs text-brand-600 dark:text-brand-400 font-semibold mb-2">Telkom University Surabaya</p>
-              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.infDesc">
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.infDesc">
                 Berpartisipasi bersama Tim Keyboard Berdebu merancang inovasi Business Model Canvas berorientasi dampak teknologi terapan.
               </p>
             </div>
@@ -1744,7 +1778,7 @@
                 National Ercom Competition (NEON) 2025
               </h4>
               <p class="text-xs text-sky-600 dark:text-sky-400 font-semibold mb-2">Fakultas Teknik Universitas Bengkulu</p>
-              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.neonDesc">
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.neonDesc">
                 Kompetitor cabang lomba Essay bertema Internet of Things (IoT) dalam ajang National Ercom Competition tingkat mahasiswa nasional.
               </p>
             </div>
@@ -1769,7 +1803,7 @@
                 National Essay D-Techtion 2025
               </h4>
               <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mb-2">FEB Telkom University Bandung</p>
-              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.dtDesc" data-i18n-html="true">
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.dtDesc" data-i18n-html="true">
                 Gagasan inovatif esai: <em>"Empowering Financial Inclusion with Cryptocurrency: Navigating Opportunities in the Digital Economy"</em>.
               </p>
             </div>
@@ -1794,7 +1828,7 @@
                 TDC Summit Fest 2025
               </h4>
               <p class="text-xs text-purple-600 dark:text-purple-400 font-semibold mb-2">Institut Teknologi Sepuluh Nopember (ITS)</p>
-              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.tdcDesc">
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.tdcDesc">
                 Partisipasi kompetisi Business Plan nasional di ITS, pondasi pengembangan studi kasus keberlanjutan energi jaringan AI ImpactGrid.
               </p>
             </div>
@@ -1819,7 +1853,7 @@
                 International Youth Innovation Summit
               </h4>
               <p class="text-xs text-amber-600 dark:text-amber-400 font-semibold mb-2">Global Youthpreneur Nusantara & FES</p>
-              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.iyisDesc">
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.iyisDesc">
                 Peserta seleksi delegasi pemuda internasional dalam program inovasi dan kepemimpinan kewirausahaan global.
               </p>
             </div>
@@ -1844,7 +1878,7 @@
                 SIGMA 2.0 Competition
               </h4>
               <p class="text-xs text-indigo-600 dark:text-indigo-400 font-semibold mb-2">TSA Universitas Diponegoro (UNDIP)</p>
-              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.sigDesc">
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.sigDesc">
                 Berpartisipasi dalam kompetisi nasional SIGMA 2.0 yang diselenggarakan oleh Tanoto Scholars Association (TSA) UNDIP.
               </p>
             </div>
@@ -1869,7 +1903,7 @@
                 Futurepreneur National Competition
               </h4>
               <p class="text-xs text-amber-600 dark:text-amber-400 font-semibold mb-2">Future Entrepreneur Summit (FES)</p>
-              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.futDesc">
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4" data-i18n="awards.futDesc">
                 Peserta resmi Futurepreneur National Competition kategori Business Plan untuk validasi strategi bisnis dan inovasi produk.
               </p>
             </div>
@@ -1923,7 +1957,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[10px] font-bold">ARTIFICIAL INTELLIGENCE</span>
-                <span class="text-[10px] font-mono text-slate-400">Nov 2026 • 19 Jam</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Nov 2026 • 19 Jam</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Fundamental AI (DEX - Huawei) - Nasional</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Digital Talent Academy, Komdigi &amp; Huawei</p>
@@ -1947,7 +1981,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400 text-[10px] font-bold">DATA SCIENCE</span>
-                <span class="text-[10px] font-mono text-slate-400">Apr 2026 • 31 Jam</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Apr 2026 • 31 Jam</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Associate Data Scientist + Python</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Digital Talent Academy, Komdigi</p>
@@ -1972,7 +2006,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400 text-[10px] font-bold">DATA SCIENCE</span>
-                <span class="text-[10px] font-mono text-slate-400">Mei 2026 • 20 Jam</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Mei 2026 • 20 Jam</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Data Scientist Supervisor - Nasional</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Digital Talent Academy, Komdigi</p>
@@ -1996,7 +2030,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[10px] font-bold">CLOUD COMPUTING</span>
-                <span class="text-[10px] font-mono text-slate-400">Apr – Des 2026 • 8 Jam</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Apr – Des 2026 • 8 Jam</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Cloud Essentials (CA - DEX - AWS) - Nasional</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Digital Talent Academy, Komdigi</p>
@@ -2020,7 +2054,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-[10px] font-bold">NETWORKING</span>
-                <span class="text-[10px] font-mono text-slate-400">Mar – Des 2026 • 12 Jam</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Mar – Des 2026 • 12 Jam</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Intermediate Associate Network Administrator</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Digital Talent Academy, Komdigi</p>
@@ -2044,7 +2078,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-[10px] font-bold">NETWORKING</span>
-                <span class="text-[10px] font-mono text-slate-400">Mar – Des 2026 • 12 Jam</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Mar – Des 2026 • 12 Jam</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Fundamental Associate Network Administrator</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Digital Talent Academy, Komdigi</p>
@@ -2068,7 +2102,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[10px] font-bold">CLOUD & AI</span>
-                <span class="text-[10px] font-mono text-slate-400">Mei 2026 • 17 Jam</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Mei 2026 • 17 Jam</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Fundamental Microsoft Fabric & Azure</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Komdigi & Microsoft</p>
@@ -2092,7 +2126,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[10px] font-bold">DATABASE SECURITY</span>
-                <span class="text-[10px] font-mono text-slate-400">September 2026</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">September 2026</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Database Security in Practice — Hackathon #4</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">PUSTEKINFO DPR RI &amp; Onno Center International</p>
@@ -2116,7 +2150,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-bold">ARTIFICIAL INTELLIGENCE</span>
-                <span class="text-[10px] font-mono text-slate-400">2025 - 2028 • 10 Jam</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">2025 - 2028 • 10 Jam</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Belajar Dasar AI</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Dicoding Indonesia</p>
@@ -2140,7 +2174,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-[10px] font-bold">AI SECURITY</span>
-                <span class="text-[10px] font-mono text-slate-400">Desember 2025</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Desember 2025</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Dasar-dasar Keamanan AI</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pusbang Ekosistem SDM Komdigi & Microsoft</p>
@@ -2164,7 +2198,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">PROMPT ENGINEERING</span>
-                <span class="text-[10px] font-mono text-slate-400">November 2025</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">November 2025</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">AI Engineer For Milenial</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Digital Talent Scholarship, Komdigi</p>
@@ -2188,7 +2222,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400 text-[10px] font-bold">APPLIED AI</span>
-                <span class="text-[10px] font-mono text-slate-400">Des 2025 • 1 Jam</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Des 2025 • 1 Jam</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Dasar-Dasar Implementasi Kecerdasan Artifisial</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Digital Talent Scholarship, Komdigi</p>
@@ -2212,7 +2246,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">DATA ANALYTICS</span>
-                <span class="text-[10px] font-mono text-slate-400">Desember 2025</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Desember 2025</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Sertifikat Analisis Data Excel</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Microsoft Skills for Jobs</p>
@@ -2236,7 +2270,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-bold">PROJECT MANAGEMENT</span>
-                <span class="text-[10px] font-mono text-slate-400">Desember 2025</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Desember 2025</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Jago Project Management dari Nol</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Microsoft Skills for Jobs</p>
@@ -2260,7 +2294,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[10px] font-bold">CYBER SECURITY</span>
-                <span class="text-[10px] font-mono text-slate-400">Desember 2025</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Desember 2025</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Cyber Security & Career Awareness</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pusat Pengembangan Literasi Digital Komdigi</p>
@@ -2284,7 +2318,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[10px] font-bold">ETHICAL HACKING</span>
-                <span class="text-[10px] font-mono text-slate-400">November 2025</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">November 2025</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Ethical Hacker For Dummies</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Digital Talent Scholarship, Komdigi</p>
@@ -2308,7 +2342,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-teal-500/10 text-teal-600 dark:text-teal-400 text-[10px] font-bold">DATA PRIVACY</span>
-                <span class="text-[10px] font-mono text-slate-400">Desember 2025</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Desember 2025</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Kenali dan Lindungi Data Pribadi</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Digital Talent Scholarship, Komdigi</p>
@@ -2332,7 +2366,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-bold">ENTREPRENEURSHIP</span>
-                <span class="text-[10px] font-mono text-slate-400">2025 • Tel-U STAR</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">2025 • Tel-U STAR</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Tel-U Career Coach (STAR) — Entrepreneurship</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Dit. Kemahasiswaan, Karier &amp; Alumni Tel-U</p>
@@ -2356,7 +2390,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-bold">COMMUNICATION</span>
-                <span class="text-[10px] font-mono text-slate-400">Desember 2025</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Desember 2025</span>
               </div>
               <h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">Fundamental Public Speaking Training</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Grow Insight x Future Entrepreneur Summit</p>
@@ -2758,7 +2792,13 @@
     const projectSearchInput = document.getElementById('projectSearchInput');
     const projectEmptyState = document.getElementById('projectEmptyState');
     const resetProjectFilterBtn = document.getElementById('resetProjectFilterBtn');
+    const projectToggleBtn = document.getElementById('projectToggleBtn');
+    const projectExpandContainer = document.getElementById('projectExpandContainer');
+    const projectToggleLabel = document.getElementById('projectToggleLabel');
+    const projectToggleIcon = document.getElementById('projectToggleIcon');
+    const PROJECT_DEFAULT_LIMIT = 3;
     let activeProjectFilter = 'all';
+    let projectsExpanded = false;
 
     function updateProjectFilterCounts() {
       filterButtons.forEach(btn => {
@@ -2776,29 +2816,53 @@
 
     function applyProjectFilters(animate = true) {
       const q = (projectSearchInput?.value || '').trim().toLowerCase();
-      let visibleCount = 0;
+      const matchedCards = [];
       projectCards.forEach(card => {
         const categories = (card.getAttribute('data-category') || '').split(/\s+/).filter(Boolean);
         const matchesCat = activeProjectFilter === 'all' || categories.includes(activeProjectFilter);
         const matchesQuery = !q || card.textContent.toLowerCase().includes(q);
-        if (matchesCat && matchesQuery) {
-          card.style.display = 'flex';
-          card.classList.add('reveal-visible');
-          if (animate) {
-            card.classList.remove('filter-fade-in');
-            void card.offsetWidth;
-            card.classList.add('filter-fade-in');
-            card.addEventListener('animationend', () => card.classList.remove('filter-fade-in'), { once: true });
-          }
-          visibleCount++;
-        } else {
+        if (matchesCat && matchesQuery) matchedCards.push(card);
+        else card.style.display = 'none';
+      });
+
+      const shouldLimit = activeProjectFilter === 'all' && !q && !projectsExpanded;
+      matchedCards.forEach((card, idx) => {
+        if (shouldLimit && idx >= PROJECT_DEFAULT_LIMIT) {
           card.style.display = 'none';
+          return;
+        }
+        card.style.display = 'flex';
+        card.classList.add('reveal-visible');
+        if (animate) {
+          card.classList.remove('filter-fade-in');
+          void card.offsetWidth;
+          card.classList.add('filter-fade-in');
+          card.addEventListener('animationend', () => card.classList.remove('filter-fade-in'), { once: true });
         }
       });
+
+      if (projectExpandContainer) {
+        const showToggle = activeProjectFilter === 'all' && !q && matchedCards.length > PROJECT_DEFAULT_LIMIT;
+        projectExpandContainer.classList.toggle('hidden', !showToggle);
+      }
+      if (projectToggleLabel) {
+        const isEn = currentLang === 'en';
+        projectToggleLabel.textContent = projectsExpanded
+          ? (isEn ? 'Show fewer projects' : 'Ringkas daftar proyek')
+          : (isEn ? `Show all ${matchedCards.length} projects` : `Tampilkan semua ${matchedCards.length} proyek`);
+      }
+      if (projectToggleIcon) {
+        projectToggleIcon.style.transform = projectsExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
       if (projectEmptyState) {
-        projectEmptyState.classList.toggle('hidden', visibleCount > 0);
+        projectEmptyState.classList.toggle('hidden', matchedCards.length > 0);
       }
     }
+
+    projectToggleBtn?.addEventListener('click', () => {
+      projectsExpanded = !projectsExpanded;
+      applyProjectFilters(false);
+    });
 
     filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2821,6 +2885,7 @@
         }
 
         activeProjectFilter = btn.getAttribute('data-filter') || 'all';
+        if (activeProjectFilter !== 'all') projectsExpanded = false;
         applyProjectFilters(true);
       });
     });
@@ -2828,10 +2893,12 @@
     projectSearchInput?.addEventListener('input', () => applyProjectFilters(false));
     resetProjectFilterBtn?.addEventListener('click', () => {
       if (projectSearchInput) projectSearchInput.value = '';
+      projectsExpanded = false;
       const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
       allBtn?.click();
     });
     updateProjectFilterCounts();
+    applyProjectFilters(false);
 
     // 6. Certificate Filtering, Instant Search, Counts & Show More/Collapse
     const certFilterButtons = document.querySelectorAll('.cert-filter-btn');
@@ -4242,7 +4309,7 @@
       'nav.downloadCv': 'Download CV',
 
       'hero.status': 'Full-Stack Developer @ DigiDreams • Open to Internship / Software & AI Roles',
-      'hero.subtitle': 'Building <strong>end-to-end</strong> technology solutions: from 3D WebGL virtual science labs &amp; Socratic AI mentoring (<strong>RuangLABmu</strong>), offline-first WebRTC P2P LMS for remote regions (<strong>RuangPintar Edge</strong>), zero-trust mental wellness suites (<strong>RuangTenang.ai Studio</strong>), to autonomous telecom energy &amp; DSS systems (<strong>ImpactGrid</strong>).',
+      'hero.subtitle': 'I build digital products that combine full-stack engineering, applied AI, and human-centered design.',
       'hero.eduBadge': 'Telkom University Surabaya (2025 – Present)',
       'hero.ctaProjects': 'Explore Projects',
       'hero.previewCv': 'Preview CV',
@@ -4277,7 +4344,10 @@
 
       'projects.eyebrow': 'Engineering & Innovation',
       'projects.title': 'Featured Projects',
-      'projects.subtitle': '3D WebGL labs, offline-first WebRTC P2P LMS, production AI platforms, and national competition systems.',
+      'projects.subtitle': 'A few featured builds up front; use categories or search to explore the full project archive.',
+      'projects.spotlightLabel': 'Product Spotlight',
+      'projects.spotlightDesc': 'An AI-assisted reflection space and creative workspace built with privacy at its core.',
+      'projects.spotlightDemo': 'Explore RuangTenang',
       'projects.searchPlaceholder': 'Search projects or tech (Three.js, AI...)',
       'projects.emptyTitle': 'No projects match your current filter or search.',
       'projects.extraEyebrow': 'Desktop Systems & UI/UX Prototypes',
@@ -4498,6 +4568,9 @@
 
       if (typeof applyCertFilters === 'function') {
         applyCertFilters(false);
+      }
+      if (typeof applyProjectFilters === 'function') {
+        applyProjectFilters(false);
       }
 
       if (window.lucide) { lucide.createIcons(); }
